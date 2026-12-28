@@ -4,13 +4,24 @@ import type { DeckData } from "./data.ts";
 
 const size = { width: 1280, height: 720 };
 const framePadding = 16;
+const narrowPortrait = "(orientation: portrait) and (max-width: 600px)";
+const hintSeconds = 5;
+
+const showRotateHint = (region: HTMLElement): void => {
+  const toast = document.createElement("mk-toast");
+  toast.setAttribute("close-label", "閉じる");
+  toast.textContent = "横にすると大きく見られます";
+  const timer = setTimeout(() => toast.remove(), hintSeconds * 1000);
+  toast.addEventListener("mk-close", () => {
+    clearTimeout(timer);
+    toast.remove();
+  });
+  region.append(toast);
+};
 
 const Viewer = ({ deck }: { deck: DeckData }) => (
   <>
     <div class="viewport">
-      <mk-callout class="rotate-hint" kind="info">
-        横にすると大きく見られます
-      </mk-callout>
       <div class="stage">
         <iframe
           src={`/${deck.id}/frame.html`}
@@ -36,6 +47,7 @@ const Viewer = ({ deck }: { deck: DeckData }) => (
         →
       </mk-button>
     </nav>
+    <mk-toast-region id="toasts" placement="top-end" />
   </>
 );
 
@@ -137,4 +149,8 @@ export const mountDeck = (root: HTMLElement, deck: DeckData): void => {
   document.addEventListener("keydown", onKey);
   window.addEventListener("resize", fit);
   fit();
+  const toasts = root.querySelector<HTMLElement>("#toasts");
+  if (toasts && window.matchMedia(narrowPortrait).matches) {
+    showRotateHint(toasts);
+  }
 };

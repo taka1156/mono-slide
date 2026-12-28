@@ -38,7 +38,7 @@ AI に書かせた HTML（SVG の図を含む）のスライドを、共通の�
 - 操作はページ送りだけ。スライドの中に切り替えボタンなどの操作は置かない。（[ADR-0002](adr/0002-limit-interaction-to-page-navigation.md)）
 - 比較（以前と以後など）は、同じスライドの中に横に並べる。
 - 舞台（スライド 1 枚の大きさ）は 1280×720（16:9）の 1 種類で、画面に合わせて舞台ごと縮小・拡大し、スクロールは出さない。縦長の画面でも同じ舞台を小さく出し、上下に余白を出す。比較はいつも左右に並べる。（[ADR-0044](adr/0044-use-one-16x9-stage-in-portrait-too.md)）
-- 縦向きで幅が 600px 以下の画面では、スライドの上に mono-kit の mk-callout で「横にすると大きく見られます」と出す。（[ADR-0045](adr/0045-suggest-rotating-on-narrow-portrait-screens.md)）
+- デッキのページを開いたときに縦向きで幅が 600px 以下なら、mono-kit の mk-toast で「横にすると大きく見られます」と 5 秒出し、×でも消せるようにする。トーストは画面の右上に出す。（[ADR-0046](adr/0046-show-the-rotate-hint-as-a-toast.md)）
 - 舞台のまわりには mono-kit の `--line` の線と `--radius-md` の角丸の枠を描き、画面の端から 16px 離す。（[ADR-0043](adr/0043-draw-a-frame-around-the-stage.md)）
 - ページ送りは、前後ボタン、← → キー、`#番号` で行う。
 - 進捗バーは動画プレイヤーのように操作でき、`input type="range"` で作る。ページ送りと進捗バーは別の部品として分ける。（[ADR-0004](adr/0004-separate-page-navigation-and-range-progress-bar.md)）

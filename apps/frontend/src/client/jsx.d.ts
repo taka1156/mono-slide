@@ -22,7 +22,7 @@ declare module "hono/jsx" {
       "mk-link": Base & { href?: string };
       "mk-tag": Base & { selected?: boolean };
       "mk-card": Base;
-      "mk-callout": Base & { kind?: string };
+      "mk-toast-region": Base & { placement?: string };
       "mk-accent-picker": Base & { label?: string };
       "mk-accent": Base & { value?: string; selected?: boolean };
     }

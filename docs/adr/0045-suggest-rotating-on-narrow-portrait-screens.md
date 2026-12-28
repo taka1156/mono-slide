@@ -1,5 +1,5 @@
 ---
-status: "accepted"
+status: "superseded by ADR-0046"
 date: 2026-12-28
 decision-makers: Taka
 ---
