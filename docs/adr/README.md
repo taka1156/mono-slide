@@ -68,3 +68,9 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0032](0032-define-deck-json-fields-and-slides-html.md) | deck.json の項目を 5 つにし、中身を slides.html に書く |
 | [0033](0033-control-same-origin-iframe-content-directly-from-the-shell.md) | 中身はスクリプトなしの同一オリジンの iframe に入れ、枠が直接動かす |
 | [0034](0034-define-slides-html-format-and-validation-rules.md) | slides.html の書き方と検品の基準を決める |
+| [0035](0035-style-slides-with-shared-classes-in-frame-css.md) | slides.html の見た目は frame.css の共通のクラスで付ける（提案） |
+| [0036](0036-filter-the-list-by-tag-with-query-links.md) | 一覧のタグの絞り込みは ?tag= のリンクで行う（提案） |
+| [0037](0037-format-deck-files-with-vp-fmt.md) | デッキの deck.json と slides.html も vp fmt で整える（提案） |
+| [0038](0038-design-the-ogp-card.md) | OGP 画像はサイト名、タイトル、説明、タグを載せたカードにする（提案） |
+| [0039](0039-store-the-accent-in-local-storage.md) | アクセントカラーはブラウザの localStorage に覚える（提案） |
+| [0040](0040-link-the-list-and-settings-pages.md) | 一覧と設定のページを互いにリンクし、デッキのページにはリンクを置かない（提案） |

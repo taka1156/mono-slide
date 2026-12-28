@@ -148,6 +148,17 @@ Taka の標準の組み合わせに `new` を足す。
 - 最初のデッキとして、2026-12-28 の Hono の強みのスライドを移し、図の色は 5 つの役割に当てはめる。（[ADR-0023](adr/0023-move-the-hono-slides-in-as-the-first-deck.md)）
 - mono-kit の部品から作り始め、mono-slide を並行して進める。部品がデプロイされるまでは、mono-slide に仮の部品を置く。（[ADR-0024](adr/0024-build-mono-kit-components-first-and-mono-slide-in-parallel.md)）
 
+## 確認待ちの提案
+
+実装で必要になり Claude が提案したもの。Taka が決めるまで `proposed` のままにする。
+
+- slides.html の見た目は frame.css の共通のクラスで付け、図の役割はクラス名の末尾で表す。（[ADR-0035](adr/0035-style-slides-with-shared-classes-in-frame-css.md)）
+- 一覧のタグの絞り込みは `/?tag=<タグ>` のリンクで行う。（[ADR-0036](adr/0036-filter-the-list-by-tag-with-query-links.md)）
+- デッキの deck.json と slides.html も `vp fmt` で整える。（[ADR-0037](adr/0037-format-deck-files-with-vp-fmt.md)）
+- OGP 画像は暗い背景にサイト名、タイトル、説明、タグを載せたカードにする。（[ADR-0038](adr/0038-design-the-ogp-card.md)）
+- アクセントカラーは localStorage の `mono-slide:accent` に覚え、枠と iframe の中の両方に入れる。（[ADR-0039](adr/0039-store-the-accent-in-local-storage.md)）
+- 一覧と設定のページを互いにリンクし、デッキのページにはリンクを置かない。（[ADR-0040](adr/0040-link-the-list-and-settings-pages.md)）
+
 ## 未決のこと
 
 - 1 枚が舞台に収まっているかをブラウザで確かめる方法。
