@@ -67,3 +67,4 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0031](0031-place-the-site-in-apps-frontend-decks-at-root-and-scripts-in-tools.md) | サイトは apps/frontend、デッキはルートの decks/、スクリプトは tools/ に置く |
 | [0032](0032-define-deck-json-fields-and-slides-html.md) | deck.json の項目を 5 つにし、中身を slides.html に書く |
 | [0033](0033-control-same-origin-iframe-content-directly-from-the-shell.md) | 中身はスクリプトなしの同一オリジンの iframe に入れ、枠が直接動かす |
+| [0034](0034-define-slides-html-format-and-validation-rules.md) | slides.html の書き方と検品の基準を決める |

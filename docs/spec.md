@@ -89,11 +89,13 @@ decks/
 
 - 静的な検品を組み込み、違反があればビルドを失敗させる。
 - 同じ検品をローカルの pre-push フックでも必須にする（Vite+ の仕組みに乗り、`.vite-hooks/pre-push` に置く。`prepare` はほかのリポジトリと同じ `vp config`）。
-- 検品する内容：
-  - deck.json の形（必須項目、ID の形、タグ）
-  - 色の直書きがないこと（使えるのは 5 役割とテキスト・アクセントだけ）
-  - 構造（`section class="slide"` の並び、`script` がないこと、許可した要素だけであること）
-  - SVG の文字の最小サイズ
+- 検品する内容（[ADR-0034](adr/0034-define-slides-html-format-and-validation-rules.md)）：
+  - deck.json の形（5 つの必須項目、ID の形、タグ）
+  - 構造：slides.html は `section class="slide"` を並べるだけで、`html`、`head`、`body` を書かない
+  - 色：5 役割の CSS 変数と mono-kit のトークンだけ。`#…`、`rgb()`、色の名前の直書きは通さない
+  - 要素：文章系（`h1`〜`h3`、`p`、`ul`・`ol`・`li`、`strong`、`em`、`code`、`span`、`div`、`table` など）と SVG の図形系（`svg`、`g`、`rect`、`circle`、`line`、`path`、`text`、`marker` など）だけ。`script`、`iframe`、`object`、`embed`、`link`、`style`、`img` と外部の URL は通さない
+  - SVG の文字：舞台の単位で 16 以上
+- ビルドは slides.html を、舞台の大きさと 5 役割の色などの共通の CSS で包み、iframe 用のページにする。
 - 中身の HTML は parse5 で読む。（[ADR-0028](adr/0028-parse-deck-html-with-parse5.md)）
 - 1 枚が舞台に収まっているかの確認は、実際に描画しないと分からないのでブラウザでの確認になり、後回しにする。
 
