@@ -1,0 +1,300 @@
+<section class="slide">
+  <p class="kicker">mono-slide の使い方</p>
+  <h1>スライドを見るための<br />操作は 3 つだけ</h1>
+  <p class="lead">
+    このサイトは、HTML で書いたスライドを 1 枚ずつ見せるサイトです。
+  </p>
+  <div class="pillars">
+    <div class="pillar">
+      <h3><span class="num">①</span>ページ送り</h3>
+      <p>前後のボタンかキーで、1 枚ずつ進めたり戻したりする。</p>
+    </div>
+    <div class="pillar">
+      <h3><span class="num">②</span>進捗バー</h3>
+      <p>動画プレイヤーのように、好きな位置へ飛ぶ。</p>
+    </div>
+    <div class="pillar">
+      <h3><span class="num">③</span>一覧と設定</h3>
+      <p>タグでスライドを絞り込み、アクセントカラーを選ぶ。</p>
+    </div>
+  </div>
+</section>
+<section class="slide">
+  <p class="kicker">① ページ送り</p>
+  <h2>ボタン、キー、URL の 3 つの方法で送れる</h2>
+  <div class="panel">
+    <svg
+      viewBox="0 0 1160 300"
+      role="img"
+      aria-label="画面の下の帯：左から前のボタン、進捗バー、枚数、次のボタン"
+    >
+      <rect class="box-link" x="20" y="90" width="1120" height="120" rx="14" />
+      <rect class="box-main" x="50" y="115" width="90" height="70" rx="10" />
+      <text x="95" y="150">←</text>
+      <line class="edge" x1="180" y1="150" x2="860" y2="150" />
+      <circle class="hub" cx="400" cy="150" r="14" />
+      <text class="small" x="935" y="150">2 / 6</text>
+      <rect class="box-main" x="1020" y="115" width="90" height="70" rx="10" />
+      <text x="1065" y="150">→</text>
+      <text class="small" x="95" y="250">前のスライド</text>
+      <text class="small" x="520" y="250">進捗バー</text>
+      <text class="small" x="935" y="250">今の枚数 / 全部</text>
+      <text class="small" x="1065" y="250">次のスライド</text>
+    </svg>
+  </div>
+  <div class="groups">
+    <div class="group">
+      <h3>ボタン</h3>
+      <p class="note">画面の下の ← と → を押す。</p>
+    </div>
+    <div class="group">
+      <h3>キー</h3>
+      <p class="note">→ か PageDown で次へ、← か PageUp で前へ。</p>
+    </div>
+    <div class="group">
+      <h3>URL</h3>
+      <p class="note">末尾の #3 のような番号で、その枚数から開ける。</p>
+    </div>
+    <div class="group">
+      <h3>端では止まる</h3>
+      <p class="note">最初と最後では、それ以上進めないボタンが押せなくなる。</p>
+    </div>
+  </div>
+</section>
+<section class="slide">
+  <p class="kicker">② 進捗バー</p>
+  <h2>バーを押すか動かして、好きな位置へ飛ぶ</h2>
+  <div class="compare">
+    <div class="side">
+      <span class="tag">マウスやタッチ</span>
+      <div class="panel">
+        <svg
+          viewBox="0 0 560 300"
+          role="img"
+          aria-label="進捗バーのつまみを右へ動かすと、その位置のスライドに切り替わる"
+        >
+          <line class="edge" x1="60" y1="150" x2="500" y2="150" />
+          <line
+            x1="60"
+            y1="150"
+            x2="280"
+            y2="150"
+            stroke="var(--role-good)"
+            stroke-width="6"
+          />
+          <circle class="hub" cx="280" cy="150" r="16" />
+          <text class="small" x="280" y="210">つまみを動かす</text>
+          <text class="small" x="280" y="90">
+            動かしている間もスライドが切り替わる
+          </text>
+        </svg>
+      </div>
+      <p class="cap">バーの好きな場所を押しても、その位置へ飛ぶ。</p>
+    </div>
+    <div class="side">
+      <span class="tag after">キーボード</span>
+      <div class="panel">
+        <svg
+          viewBox="0 0 560 300"
+          role="img"
+          aria-label="進捗バーを選んだ状態で矢印キーを押すと、1 枚ずつ動く"
+        >
+          <rect
+            class="box-main"
+            x="120"
+            y="110"
+            width="120"
+            height="80"
+            rx="12"
+          />
+          <text x="180" y="150">←</text>
+          <rect
+            class="box-main"
+            x="320"
+            y="110"
+            width="120"
+            height="80"
+            rx="12"
+          />
+          <text x="380" y="150">→</text>
+          <text class="small" x="280" y="240">
+            バーを選んでから矢印キーで 1 枚ずつ
+          </text>
+        </svg>
+      </div>
+      <p class="cap">Tab キーでバーを選ぶと、矢印キーはバーを動かす。</p>
+    </div>
+  </div>
+</section>
+<section class="slide">
+  <p class="kicker">③ 一覧</p>
+  <h2>一覧ではタグでスライドを絞り込める</h2>
+  <div class="compare">
+    <div class="side">
+      <span class="tag">すべて</span>
+      <div class="panel">
+        <svg
+          viewBox="0 0 560 300"
+          role="img"
+          aria-label="タグを選ぶ前は、すべてのスライドが新しい順に並ぶ"
+        >
+          <rect
+            class="box-main"
+            x="40"
+            y="40"
+            width="220"
+            height="100"
+            rx="12"
+          />
+          <text class="t18" x="150" y="90">#hono</text>
+          <rect
+            class="box-peer"
+            x="300"
+            y="40"
+            width="220"
+            height="100"
+            rx="12"
+          />
+          <text class="t18" x="410" y="90">#mono-slide</text>
+          <rect
+            class="box-main"
+            x="40"
+            y="170"
+            width="220"
+            height="100"
+            rx="12"
+          />
+          <text class="t18" x="150" y="220">#hono</text>
+        </svg>
+      </div>
+      <p class="cap">スライドは日付の新しい順に並ぶ。</p>
+    </div>
+    <div class="side">
+      <span class="tag after">#hono を選んだとき</span>
+      <div class="panel">
+        <svg
+          viewBox="0 0 560 300"
+          role="img"
+          aria-label="タグを選ぶと、そのタグが付いたスライドだけが残る"
+        >
+          <rect
+            class="box-main"
+            x="40"
+            y="40"
+            width="220"
+            height="100"
+            rx="12"
+          />
+          <text class="t18" x="150" y="90">#hono</text>
+          <rect
+            class="box-main"
+            x="300"
+            y="40"
+            width="220"
+            height="100"
+            rx="12"
+          />
+          <text class="t18" x="410" y="90">#hono</text>
+        </svg>
+      </div>
+      <p class="cap">同じタグをもう一度押すと、絞り込みが外れる。</p>
+    </div>
+  </div>
+  <p class="note">
+    絞り込んだ一覧は URL（/?tag=hono のような形）でそのまま共有できる。
+  </p>
+</section>
+<section class="slide">
+  <p class="kicker">④ 設定</p>
+  <h2>アクセントカラーを 7 色から選べる</h2>
+  <div class="core">一覧の右上の「設定」から開く</div>
+  <div class="groups">
+    <div class="group">
+      <h3>選べる色</h3>
+      <div class="chips">
+        <span class="c">Teal</span><span class="c">Cyan</span
+        ><span class="c">Sky</span><span class="c">Indigo</span
+        ><span class="c">Lavender</span><span class="c">Orchid</span
+        ><span class="c">Pink</span>
+      </div>
+    </div>
+    <div class="group">
+      <h3>選んでいないとき</h3>
+      <p class="note">Cyan になる。</p>
+    </div>
+    <div class="group">
+      <h3>どこに効くか</h3>
+      <p class="note">一覧、設定、スライドのすべてのページ。</p>
+    </div>
+    <div class="group">
+      <h3>覚え方</h3>
+      <p class="note">このブラウザに覚える。別のブラウザでは選び直す。</p>
+    </div>
+  </div>
+</section>
+<section class="slide">
+  <p class="kicker">⑤ スマホで見るとき</p>
+  <h2>縦向きでも同じ形のまま、小さく表示する</h2>
+  <div class="compare">
+    <div class="side">
+      <span class="tag">縦向き</span>
+      <div class="panel">
+        <svg
+          viewBox="0 0 560 300"
+          role="img"
+          aria-label="縦向きの画面では、横長のスライドが小さく表示され、上下に余白が出る"
+        >
+          <rect
+            class="box-link"
+            x="200"
+            y="10"
+            width="160"
+            height="280"
+            rx="18"
+          />
+          <rect
+            class="box-main"
+            x="212"
+            y="120"
+            width="136"
+            height="76"
+            rx="6"
+          />
+          <text class="small" x="430" y="150">小さく表示</text>
+        </svg>
+      </div>
+      <p class="cap">
+        幅が狭いときは、「横にすると大きく見られます」と数秒出る。
+      </p>
+    </div>
+    <div class="side">
+      <span class="tag after">横向き</span>
+      <div class="panel">
+        <svg
+          viewBox="0 0 560 300"
+          role="img"
+          aria-label="横向きにすると、スライドが画面いっぱいに大きく表示される"
+        >
+          <rect
+            class="box-link"
+            x="60"
+            y="60"
+            width="440"
+            height="200"
+            rx="18"
+          />
+          <rect
+            class="box-main"
+            x="80"
+            y="80"
+            width="400"
+            height="160"
+            rx="6"
+          />
+          <text class="small strong" x="280" y="160">大きく表示</text>
+        </svg>
+      </div>
+      <p class="cap">案内は右上の × で、すぐに消せる。</p>
+    </div>
+  </div>
+</section>
