@@ -15,13 +15,11 @@ AI に書かせた HTML（SVG の図を含む）のスライドを、共通の�
 
 ## 全体の形
 
-- スライドは「枠」と「中身」に分ける。（[ADR-0001](adr/0001-embed-ai-written-html-content-in-sandboxed-iframe.md)）
+- スライドは「枠」と「中身」に分ける。（[ADR-0001](adr/0001-embed-ai-written-html-content-in-sandboxed-iframe.md)、[ADR-0033](adr/0033-control-same-origin-iframe-content-directly-from-the-shell.md)）
   - 枠：ページ送り、進捗バー、舞台の縮小表示、OGP など、デッキに依存しない部分。mono-slide が持つ。
   - 中身：スライド本文の HTML と SVG の図。AI に書かせる。
 - 中身を HTML にするのは、SVG の図を AI に描かせるため。
-- 中身は sandbox 付きの iframe に入れ、枠とは postMessage でやりとりする。
-  - やりとりするのは「◯枚目を表示する」「全部で◯枚ある」「キー入力の転送」。
-  - メッセージの形式と、sandbox で何を許すかは未決（下の「未決のこと」）。
+- 中身は iframe に入れ、sandbox は `allow-same-origin` だけにする（中ではスクリプトが動かない）。枠が中のページを直接読んで、何枚目を出すか、全部で何枚か、キー入力を扱う。postMessage は使わない。（[ADR-0033](adr/0033-control-same-origin-iframe-content-directly-from-the-shell.md)）
 
 ## ページと URL
 
@@ -150,5 +148,4 @@ Taka の標準の組み合わせに `new` を足す。
 
 ## 未決のこと
 
-- iframe と枠のメッセージの形式、sandbox で何を許すか。
 - 1 枚が舞台に収まっているかをブラウザで確かめる方法。

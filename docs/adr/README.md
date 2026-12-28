@@ -34,7 +34,7 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | ADR | 決定 |
 | --- | --- |
 | [0000](0000-use-markdown-architectural-decision-records.md) | 決定の記録に MADR 4.0.0 を使う |
-| [0001](0001-embed-ai-written-html-content-in-sandboxed-iframe.md) | AI が書いた HTML の中身を sandbox 付き iframe に埋め込む |
+| [0001](0001-embed-ai-written-html-content-in-sandboxed-iframe.md) | AI が書いた HTML の中身を sandbox 付き iframe に埋め込む（ADR-0033 で置き換え） |
 | [0002](0002-limit-interaction-to-page-navigation.md) | スライドの操作はページ送りだけにし、比較は同じスライドに横に並べる |
 | [0003](0003-scale-fixed-size-stage-without-scrolling.md) | 決まった大きさの舞台を画面に合わせて縮小し、スクロールを出さない |
 | [0004](0004-separate-page-navigation-and-range-progress-bar.md) | ページ送りと range の進捗バーを別の部品にする |
@@ -66,3 +66,4 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0030](0030-use-a-monorepo-like-vite-plus-template.md) | vite-plus-template と同じモノレポにする |
 | [0031](0031-place-the-site-in-apps-frontend-decks-at-root-and-scripts-in-tools.md) | サイトは apps/frontend、デッキはルートの decks/、スクリプトは tools/ に置く |
 | [0032](0032-define-deck-json-fields-and-slides-html.md) | deck.json の項目を 5 つにし、中身を slides.html に書く |
+| [0033](0033-control-same-origin-iframe-content-directly-from-the-shell.md) | 中身はスクリプトなしの同一オリジンの iframe に入れ、枠が直接動かす |
