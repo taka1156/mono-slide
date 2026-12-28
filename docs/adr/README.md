@@ -65,3 +65,4 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0029](0029-connect-hono-ssg-with-official-vite-plugins.md) | Hono の SSG は公式の Vite プラグインで vp build と vp dev につなぐ |
 | [0030](0030-use-a-monorepo-like-vite-plus-template.md) | vite-plus-template と同じモノレポにする |
 | [0031](0031-place-the-site-in-apps-frontend-decks-at-root-and-scripts-in-tools.md) | サイトは apps/frontend、デッキはルートの decks/、スクリプトは tools/ に置く |
+| [0032](0032-define-deck-json-fields-and-slides-html.md) | deck.json の項目を 5 つにし、中身を slides.html に書く |

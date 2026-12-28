@@ -52,15 +52,23 @@ AI に書かせた HTML（SVG の図を含む）のスライドを、共通の�
 ```text
 decks/
   <ID>/
-    deck.json   … デッキの情報（タイトル・説明・日付・タグなど）
-    中身の HTML … スライド本文（AI が書く）
+    deck.json   … デッキの情報
+    slides.html … スライド本文（AI が書く）
 ```
 
 - デッキの情報（タイトル・説明・日付・タグなど）は deck.json に書き、中身の HTML とは分ける。一覧ページ・OGP・title タグは deck.json から作る。
 - ID は nanoid 相当のものを自前で作る（`crypto.getRandomValues` を使い、依存は入れない）。フォルダ名と URL に使う。
 - 検索しやすさは ID では落ちるので、deck.json にタグを入れて一覧で絞り込めるようにする。
 - 新しいデッキは `pnpm new` で作る（ID を発行して `decks/<ID>/` にひな形を作る）。人間も使う。
-- deck.json の項目の細かい形と中身 HTML のファイル名は、実装するときに決めて ADR に残す。
+- deck.json の項目は次の 5 つで、5 つとも必須。（[ADR-0032](adr/0032-define-deck-json-fields-and-slides-html.md)）
+
+| 項目 | 形 | 内容 |
+| --- | --- | --- |
+| `id` | 文字列 | フォルダ名と同じ ID |
+| `title` | 文字列 | タイトル |
+| `description` | 文字列 | 説明（一覧と OGP に使う） |
+| `date` | `YYYY-MM-DD` | 日付 |
+| `tags` | 文字列の配列 | 一覧で絞り込むためのタグ |
 
 ## 図の色
 
@@ -143,5 +151,4 @@ Taka の標準の組み合わせに `new` を足す。
 ## 未決のこと
 
 - iframe と枠のメッセージの形式、sandbox で何を許すか。
-- deck.json の項目の細かい形と中身 HTML のファイル名。
 - 1 枚が舞台に収まっているかをブラウザで確かめる方法。
