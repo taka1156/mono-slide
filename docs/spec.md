@@ -105,6 +105,7 @@ decks/
 （[ADR-0005](adr/0005-load-mono-kit-from-cp.md)、[ADR-0006](adr/0006-add-new-components-to-mono-kit.md)、[ADR-0007](adr/0007-use-hono-vite-plus-and-pnpm.md)、[ADR-0008](adr/0008-build-static-pages-with-hono-ssg.md)）
 
 - Hono、hono/jsx/dom、Vite+、pnpm を使う。ブランチは master。
+- リポジトリは vite-plus-template や mono-kit と同じモノレポにし、アプリは `apps/` に置く。ルートの `dev` と `build` はアプリに任せる。（[ADR-0030](adr/0030-use-a-monorepo-like-vite-plus-template.md)）
 - 一覧・設定・デッキのページは Hono の SSG（hono/ssg）でビルド時に HTML にし、ページ送りや設定の切り替えだけ hono/jsx/dom で動かす。Workers の静的アセットとして配る。
 - SSG は Hono 公式の Vite プラグイン（`@hono/vite-ssg`、`@hono/vite-dev-server`）で `vp build` と `vp dev` につなぐ。（[ADR-0029](adr/0029-connect-hono-ssg-with-official-vite-plugins.md)）
 - ベースの部品は mono-kit を使い、`mono-kit.taka1156.site` の `/cp/` から読み込む。

@@ -63,3 +63,4 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0027](0027-load-ogp-fonts-from-fontsource.md) | OGP 画像の日本語フォントは @fontsource/noto-sans-jp から読み込む |
 | [0028](0028-parse-deck-html-with-parse5.md) | デッキの中身の検品は parse5 で HTML を読む |
 | [0029](0029-connect-hono-ssg-with-official-vite-plugins.md) | Hono の SSG は公式の Vite プラグインで vp build と vp dev につなぐ |
+| [0030](0030-use-a-monorepo-like-vite-plus-template.md) | vite-plus-template と同じモノレポにする |
