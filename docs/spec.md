@@ -97,6 +97,7 @@ decks/
 - デッキごとの OGP 画像は、ビルド時に deck.json から satori と resvg で自動生成する。
 - OGP のタグ（og:title・og:description・og:url・og:image・twitter:card など）は枠の HTML に出す。読み取り側は iframe の中を見ないため。
 - og:url と og:image は公開 URL を使った絶対 URL にする。
+- OGP 画像の日本語フォントは Noto Sans JP で、`@fontsource/noto-sans-jp` から読み込む。（[ADR-0027](adr/0027-load-ogp-fonts-from-fontsource.md)）
 
 ## 技術
 

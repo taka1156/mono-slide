@@ -60,3 +60,4 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0024](0024-build-mono-kit-components-first-and-mono-slide-in-parallel.md) | mono-kit の部品から作り始め、mono-slide を並行して進める |
 | [0025](0025-add-template-dev-dependencies-and-wrangler.md) | vite-plus-template と同じ開発用の依存と wrangler を入れる |
 | [0026](0026-scope-lint-overrides-and-keep-config-files-comment-free.md) | lint のルールを外すときは対象のファイルに絞り、設定ファイルにコメントを書かない |
+| [0027](0027-load-ogp-fonts-from-fontsource.md) | OGP 画像の日本語フォントは @fontsource/noto-sans-jp から読み込む |
