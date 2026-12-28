@@ -85,3 +85,4 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0049](0049-recompute-the-stage-scale-with-resizeobserver.md) | 舞台の倍率は、表示領域を ResizeObserver で見張って計算し直す |
 | [0050](0050-share-one-header-and-drop-the-settings-page.md) | 一覧とデッキで共通のヘッダーを使い、設定ページをなくす |
 | [0051](0051-switch-the-display-mode-auto-dark-light.md) | 表示モードを自動・ダーク・ライトから選べるようにし、既定は自動にする |
+| [0052](0052-shrink-the-accent-picker-on-narrow-screens.md) | 幅 760px 以下では mk-accent-picker を size="sm" にして、ヘッダーを 1 行に収める |

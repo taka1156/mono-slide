@@ -115,6 +115,16 @@ export const setupHeader = (
       applyTheme(doc, value);
     }
   };
+  const narrow = window.matchMedia("(max-width: 760px)");
+  const fitPicker = (): void => {
+    if (narrow.matches) {
+      picker?.setAttribute("size", "sm");
+    } else {
+      picker?.removeAttribute("size");
+    }
+  };
+  fitPicker();
+  narrow.addEventListener("change", fitPicker);
   showAccent(loadAccent());
   showTheme(loadTheme());
   picker?.addEventListener("mk-change", (event) => {
