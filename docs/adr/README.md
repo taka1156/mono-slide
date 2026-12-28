@@ -49,9 +49,12 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0013](0013-add-new-script-to-create-decks.md) | 新しいデッキは pnpm new で作る |
 | [0014](0014-set-site-url-in-one-place.md) | 公開 URL は slide.taka1156.site にし、設定 1 か所に書く |
 | [0015](0015-limit-figure-colors-to-five-roles.md) | 図の色は 5 つの役割に限る |
-| [0016](0016-validate-decks-at-build-and-pre-push.md) | 検品をビルドと必須の pre-push フックで行う |
+| [0016](0016-validate-decks-at-build-and-pre-push.md) | 検品をビルドと必須の pre-push フックで行う（ADR-0022 で置き換え） |
 | [0017](0017-document-deck-rules-in-a-skill.md) | 中身の決まりをスキルに書く |
 | [0018](0018-make-spec-the-source-of-truth-and-document-it-in-a-skill.md) | spec を正本にし、spec と ADR の決まりをスキルに書く |
 | [0019](0019-share-agent-instructions-in-agents-md.md) | エージェントへの共通の指示を AGENTS.md に書く |
 | [0020](0020-write-only-skills-in-english.md) | 英語で書くのはスキルだけにする（ADR-0021 で置き換え） |
 | [0021](0021-write-adr-headings-and-fixed-phrases-in-japanese.md) | ADR の見出しと決まった言い回しも日本語にする |
+| [0022](0022-run-pre-push-validation-with-vite-plus-hooks.md) | 検品を Vite+ の pre-push フックとビルドで必須にする |
+| [0023](0023-move-the-hono-slides-in-as-the-first-deck.md) | 最初のデッキとして Hono のスライドを移す |
+| [0024](0024-build-mono-kit-components-first-and-mono-slide-in-parallel.md) | mono-kit の部品から作り始め、mono-slide を並行して進める |

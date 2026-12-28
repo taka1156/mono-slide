@@ -79,10 +79,10 @@ decks/
 
 ## 検品（バリデーション）
 
-（[ADR-0016](adr/0016-validate-decks-at-build-and-pre-push.md)）
+（[ADR-0016](adr/0016-validate-decks-at-build-and-pre-push.md)、[ADR-0022](adr/0022-run-pre-push-validation-with-vite-plus-hooks.md)）
 
 - 静的な検品を組み込み、違反があればビルドを失敗させる。
-- 同じ検品をローカルの pre-push フックでも必須にする（`.githooks/pre-push` を置き、`prepare` で git の hooksPath に向ける）。
+- 同じ検品をローカルの pre-push フックでも必須にする（Vite+ の仕組みに乗り、`.vite-hooks/pre-push` に置く。`prepare` はほかのリポジトリと同じ `vp config`）。
 - 検品する内容：
   - deck.json の形（必須項目、ID の形、タグ）
   - 色の直書きがないこと（使えるのは 5 役割とテキスト・アクセントだけ）
@@ -127,11 +127,13 @@ Taka の標準の組み合わせに `new` を足す。
 
 - 中身を AI に書かせるためのスキルを置き、仕様、OGP、中身のフォーマット、色の決まりを書く。
 
+## 進め方
+
+- 最初のデッキとして、2026-12-28 の Hono の強みのスライドを移し、図の色は 5 つの役割に当てはめる。（[ADR-0023](adr/0023-move-the-hono-slides-in-as-the-first-deck.md)）
+- mono-kit の部品から作り始め、mono-slide を並行して進める。部品がデプロイされるまでは、mono-slide に仮の部品を置く。（[ADR-0024](adr/0024-build-mono-kit-components-first-and-mono-slide-in-parallel.md)）
+
 ## 未決のこと
 
 - iframe と枠のメッセージの形式、sandbox で何を許すか。
 - deck.json の項目の細かい形と中身 HTML のファイル名。
 - 1 枚が舞台に収まっているかをブラウザで確かめる方法。
-- 最初のデッキに 2026-12-28 の Hono のスライドを移すかどうか（案として出ているが、まだ決めていない）。
-- 作る順番（mono-kit の部品から始めて mono-slide を並行して進める案が出ているが、まだ決めていない）。
-- Vite+ 自体に pre-push の仕組みがあるかは未確認。
