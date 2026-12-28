@@ -74,3 +74,4 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0038](0038-design-the-ogp-card.md) | OGP 画像はサイト名、タイトル、説明、タグを載せたカードにする |
 | [0039](0039-store-the-accent-in-local-storage.md) | アクセントカラーはブラウザの localStorage に覚える |
 | [0040](0040-link-the-list-and-settings-pages.md) | 一覧と設定のページを互いにリンクし、デッキのページにはリンクを置かない |
+| [0041](0041-name-the-worker-slide.md) | Worker の名前を slide にする |
