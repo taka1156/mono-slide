@@ -52,3 +52,4 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0017](0017-document-deck-rules-in-a-skill.md) | 中身の決まりをスキルに書く |
 | [0018](0018-make-spec-the-source-of-truth-and-document-it-in-a-skill.md) | spec を正本にし、spec と ADR の決まりをスキルに書く |
 | [0019](0019-share-agent-instructions-in-agents-md.md) | エージェントへの共通の指示を AGENTS.md に書く |
+| [0020](0020-write-only-skills-in-english.md) | 英語で書くのはスキルだけにする |

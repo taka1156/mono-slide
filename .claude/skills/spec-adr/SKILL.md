@@ -70,6 +70,7 @@ and `.markdownlint.yml`. Documentation: <https://adr.github.io/madr/>.
 
 ## Language
 
-- Follow the existing docs: the spec and ADR bodies are written in Japanese, while ADR file names,
-  section headings and the fixed phrases above (`Chosen option`, `Good, because`, ...) stay as in the
-  template.
+- Only skills are written in English. `docs/spec.md` and ADR bodies are written in Japanese.
+- Because MADR 4.0.0 is followed strictly, ADR section headings, front matter keys and values, and the
+  fixed phrases (`Chosen option`, `Good, because`, ...) stay exactly as in the official template, in
+  English. ADR file names stay lowercase English words joined with dashes.
