@@ -107,6 +107,9 @@ decks/
 - ベースの部品は mono-kit を使い、`mono-kit.taka1156.site` の `/cp/` から読み込む。
 - mono-kit にない部品（進捗バーのレンジ、アクセントのスウォッチ）は mono-kit に部品として足す（mono-kit 側はブランチと PR で、マージは Taka）。
 
+- 開発用の依存として、vite-plus-template と同じ `@cloudflare/oxlint-config`、`typescript`、`@types/node` と、`wrangler` を入れる。（[ADR-0025](adr/0025-add-template-dev-dependencies-and-wrangler.md)）
+- lint のルールを外すときは対象のファイルに絞る。hono/jsx のために外すルールは `**/*.tsx` の overrides に書き、全体で外すのはどこにでも当てはまるルールだけにする。設定ファイルにはコメントを書かない。（[ADR-0026](adr/0026-scope-lint-overrides-and-keep-config-files-comment-free.md)）
+
 ### package.json の scripts
 
 Taka の標準の組み合わせに `new` を足す。

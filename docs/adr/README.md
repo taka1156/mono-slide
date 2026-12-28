@@ -58,3 +58,5 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0022](0022-run-pre-push-validation-with-vite-plus-hooks.md) | 検品を Vite+ の pre-push フックとビルドで必須にする |
 | [0023](0023-move-the-hono-slides-in-as-the-first-deck.md) | 最初のデッキとして Hono のスライドを移す |
 | [0024](0024-build-mono-kit-components-first-and-mono-slide-in-parallel.md) | mono-kit の部品から作り始め、mono-slide を並行して進める |
+| [0025](0025-add-template-dev-dependencies-and-wrangler.md) | vite-plus-template と同じ開発用の依存と wrangler を入れる |
+| [0026](0026-scope-lint-overrides-and-keep-config-files-comment-free.md) | lint のルールを外すときは対象のファイルに絞り、設定ファイルにコメントを書かない |
