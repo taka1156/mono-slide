@@ -106,6 +106,7 @@ decks/
 
 - Hono、hono/jsx/dom、Vite+、pnpm を使う。ブランチは master。
 - 一覧・設定・デッキのページは Hono の SSG（hono/ssg）でビルド時に HTML にし、ページ送りや設定の切り替えだけ hono/jsx/dom で動かす。Workers の静的アセットとして配る。
+- SSG は Hono 公式の Vite プラグイン（`@hono/vite-ssg`、`@hono/vite-dev-server`）で `vp build` と `vp dev` につなぐ。（[ADR-0029](adr/0029-connect-hono-ssg-with-official-vite-plugins.md)）
 - ベースの部品は mono-kit を使い、`mono-kit.taka1156.site` の `/cp/` から読み込む。
 - mono-kit にない部品（進捗バーのレンジ、アクセントのスウォッチ）は mono-kit に部品として足す（mono-kit 側はブランチと PR で、マージは Taka）。
 
