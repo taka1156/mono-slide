@@ -1,0 +1,29 @@
+import "hono/jsx";
+import type { Child } from "hono/jsx";
+
+type Base = {
+  id?: string;
+  class?: string;
+  slot?: string;
+  key?: string;
+  children?: Child;
+};
+
+declare module "hono/jsx" {
+  namespace JSX {
+    interface IntrinsicElements {
+      "mk-button": Base & { label?: string; disabled?: boolean };
+      "mk-seek": Base & {
+        value?: string;
+        min?: string;
+        max?: string;
+        label?: string;
+      };
+      "mk-link": Base & { href?: string };
+      "mk-tag": Base & { selected?: boolean };
+      "mk-card": Base;
+      "mk-accent-picker": Base & { label?: string };
+      "mk-accent": Base & { value?: string; selected?: boolean };
+    }
+  }
+}

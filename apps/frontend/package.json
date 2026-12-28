@@ -1,0 +1,24 @@
+{
+  "name": "@mono-slide/frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview"
+  },
+  "devDependencies": {
+    "@fontsource/noto-sans-jp": "catalog:",
+    "@hono/vite-dev-server": "catalog:",
+    "@hono/vite-ssg": "catalog:",
+    "@mono-slide/deck": "workspace:*",
+    "@resvg/resvg-js": "catalog:",
+    "@types/node": "catalog:",
+    "hono": "catalog:",
+    "satori": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "wrangler": "catalog:"
+  }
+}

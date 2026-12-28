@@ -1,0 +1,759 @@
+<section class="slide">
+  <p class="kicker">Hono の強み</p>
+  <h1>どこでも動いて、<br />ひとつの枠組みで多くをこなせる</h1>
+  <p class="lead">
+    Hono（炎）は Web標準の上に作られた、小さくて速い Web フレームワークです。
+  </p>
+  <div class="pillars">
+    <div class="pillar">
+      <h3><span class="num">①</span>環境の抽象化</h3>
+      <p>
+        同じコードを Cloudflare Workers、Deno、Bun、Node.js などで動かせる。
+      </p>
+    </div>
+    <div class="pillar">
+      <h3><span class="num">②</span>枠組みの中でできることが多い</h3>
+      <p>
+        認証からバリデーション、RPC、MCP まで、Hono
+        のアプリの中で組み合わせられる。
+      </p>
+      <div class="subs">
+        <span>型安全</span><span>テストしやすさ</span><span>軽さ</span>
+      </div>
+    </div>
+  </div>
+  <p class="src">
+    確認したもの：hono.dev の公式ドキュメント、npm の hono 5.0.6（2026-12
+    時点の最新）
+  </p>
+</section>
+<section class="slide">
+  <p class="kicker">① 環境の抽象化</p>
+  <h2>Web標準を土台にして、ランタイムの違いを吸収する</h2>
+  <div class="compare">
+    <div class="side">
+      <span class="tag">Hono 以前</span>
+      <div class="panel">
+        <svg
+          viewBox="0 0 560 420"
+          role="img"
+          aria-label="Hono以前：ランタイムごとにアプリを書き分ける"
+        >
+          <rect
+            class="box-main"
+            x="20"
+            y="40"
+            width="190"
+            height="76"
+            rx="14"
+          />
+          <text x="115" y="66">アプリ</text>
+          <text class="small" x="115" y="96">Workers 版</text>
+          <rect
+            class="box-main"
+            x="20"
+            y="172"
+            width="190"
+            height="76"
+            rx="14"
+          />
+          <text x="115" y="198">アプリ</text>
+          <text class="small" x="115" y="228">Node 版</text>
+          <rect
+            class="box-main"
+            x="20"
+            y="304"
+            width="190"
+            height="76"
+            rx="14"
+          />
+          <text x="115" y="330">アプリ</text>
+          <text class="small" x="115" y="360">Deno 版</text>
+          <line class="edge" x1="210" y1="78" x2="350" y2="78" />
+          <line class="edge" x1="210" y1="210" x2="350" y2="210" />
+          <line class="edge" x1="210" y1="342" x2="350" y2="342" />
+          <rect
+            class="box-peer"
+            x="350"
+            y="40"
+            width="190"
+            height="76"
+            rx="14"
+          />
+          <text class="t18" x="445" y="78">Cloudflare Workers</text>
+          <rect
+            class="box-peer"
+            x="350"
+            y="172"
+            width="190"
+            height="76"
+            rx="14"
+          />
+          <text x="445" y="210">Node.js</text>
+          <rect
+            class="box-peer"
+            x="350"
+            y="304"
+            width="190"
+            height="76"
+            rx="14"
+          />
+          <text x="445" y="342">Deno</text>
+        </svg>
+      </div>
+      <p class="cap">
+        ランタイムごとに受け口の書き方が違い、同じアプリを書き分ける
+      </p>
+    </div>
+    <div class="side">
+      <span class="tag after">Hono 以後</span>
+      <div class="panel">
+        <svg
+          viewBox="0 0 560 420"
+          role="img"
+          aria-label="Hono以後：Web標準を土台に同じコードが各ランタイムで動く"
+        >
+          <rect
+            class="box-main"
+            x="10"
+            y="172"
+            width="140"
+            height="76"
+            rx="14"
+          />
+          <text x="80" y="198">Hono</text>
+          <text class="small" x="80" y="228">アプリ</text>
+          <line class="edge" x1="150" y1="210" x2="190" y2="210" />
+          <rect class="hub" x="190" y="150" width="160" height="120" rx="60" />
+          <text x="270" y="196">Web標準</text>
+          <text class="small" x="270" y="226">Request /</text>
+          <text class="small" x="270" y="246">Response</text>
+          <line class="edge" x1="350" y1="210" x2="380" y2="46" />
+          <line class="edge" x1="350" y1="210" x2="380" y2="128" />
+          <line class="edge" x1="350" y1="210" x2="380" y2="210" />
+          <line class="edge" x1="350" y1="210" x2="380" y2="292" />
+          <line class="edge" x1="350" y1="210" x2="380" y2="374" />
+          <rect
+            class="box-peer"
+            x="380"
+            y="18"
+            width="170"
+            height="56"
+            rx="14"
+          />
+          <text class="small strong" x="465" y="46">Cloudflare Workers</text>
+          <rect
+            class="box-peer"
+            x="380"
+            y="100"
+            width="170"
+            height="56"
+            rx="14"
+          />
+          <text x="465" y="128">Deno</text>
+          <rect
+            class="box-peer"
+            x="380"
+            y="182"
+            width="170"
+            height="56"
+            rx="14"
+          />
+          <text x="465" y="210">Bun</text>
+          <rect
+            class="box-peer"
+            x="380"
+            y="264"
+            width="170"
+            height="56"
+            rx="14"
+          />
+          <text x="465" y="292">Node.js ※</text>
+          <rect
+            class="box-peer"
+            x="380"
+            y="346"
+            width="170"
+            height="56"
+            rx="14"
+          />
+          <text x="465" y="374">AWS Lambda</text>
+        </svg>
+      </div>
+      <p class="cap">
+        1つのコードを各ランタイムで動かせる（※Node.js は @hono/node-server
+        経由）
+      </p>
+    </div>
+  </div>
+  <div class="legend">
+    <span><span class="sw main"></span>アプリのコード</span>
+    <span><span class="sw peer"></span>実行環境（ランタイム）</span>
+    <span><span class="sw hub"></span>共通の土台</span>
+  </div>
+  <p class="note">
+    Hono は Web標準の Request / Response
+    だけで動くので、アプリはランタイムの違いを意識せずに書けます。公式には
+    Fastly Compute、Vercel、Lambda@Edge なども挙がっています。
+  </p>
+</section>
+<section class="slide">
+  <p class="kicker">② 枠組みの中でできることが多い</p>
+  <h2>やりたいことから選んで、同じアプリに足していける</h2>
+  <div class="core">Hono アプリ</div>
+  <div class="groups">
+    <div class="group">
+      <h3>認証・認可</h3>
+      <div class="chips">
+        <span class="c">basic-auth</span><span class="c">bearer-auth</span
+        ><span class="c">jwt</span> <span class="c ext">@hono/auth-js</span
+        ><span class="c ext">@hono/oauth-providers</span>
+      </div>
+    </div>
+    <div class="group">
+      <h3>セキュリティ</h3>
+      <div class="chips">
+        <span class="c">cors</span><span class="c">csrf</span
+        ><span class="c">secure-headers</span
+        ><span class="c">ip-restriction</span><span class="c">body-limit</span>
+      </div>
+    </div>
+    <div class="group">
+      <h3>ロギング・観測</h3>
+      <div class="chips">
+        <span class="c">logger</span><span class="c">timing</span
+        ><span class="c">request-id</span>
+        <span class="c ext">@hono/sentry</span
+        ><span class="c ext">@hono/otel</span>
+      </div>
+    </div>
+    <div class="group">
+      <h3>性能</h3>
+      <div class="chips">
+        <span class="c">compress</span><span class="c">etag</span
+        ><span class="c">cache</span><span class="c">timeout</span>
+      </div>
+    </div>
+    <div class="group">
+      <h3>バリデーション</h3>
+      <div class="chips">
+        <span class="c">validator</span>
+        <span class="c ext">@hono/zod-validator</span
+        ><span class="c ext">@hono/standard-validator</span>
+      </div>
+    </div>
+    <div class="group">
+      <h3>API 連携</h3>
+      <div class="chips">
+        <span class="c">RPC（hc）</span>
+        <span class="c ext">@hono/zod-openapi</span
+        ><span class="c ext">@hono/mcp</span>
+      </div>
+    </div>
+    <div class="group">
+      <h3>描画・通信</h3>
+      <div class="chips">
+        <span class="c">jsx-renderer</span
+        ><span class="c">streaming（SSE）</span><span class="c">WebSocket</span>
+      </div>
+    </div>
+  </div>
+  <div class="legend">
+    <span><span class="c">名前</span>Hono 本体に同梱</span>
+    <span
+      ><span class="c ext">名前</span>別パッケージ（honojs/middleware）</span
+    >
+  </div>
+  <p class="src">
+    本体同梱は hono 5.0.6 のパッケージ内、別パッケージは npm の @hono/*
+    で確認。streaming と WebSocket はミドルウェアではなくヘルパーで、WebSocket
+    はランタイムごとのアダプタと組み合わせます。
+  </p>
+</section>
+<section class="slide">
+  <p class="kicker">② を支える：型安全</p>
+  <h2>サーバーで決めた型が、クライアントまでつながる</h2>
+  <div class="compare">
+    <div class="side">
+      <span class="tag">型の共有なし</span>
+      <div class="panel">
+        <svg
+          viewBox="0 0 560 440"
+          role="img"
+          aria-label="型の共有なし：つなぎ目ごとに型が切れる"
+        >
+          <rect
+            class="box-main"
+            x="120"
+            y="20"
+            width="240"
+            height="64"
+            rx="14"
+          />
+          <text x="240" y="52">ルート定義</text>
+          <rect
+            class="box-main"
+            x="120"
+            y="134"
+            width="240"
+            height="64"
+            rx="14"
+          />
+          <text x="240" y="166">validator</text>
+          <rect
+            class="box-main"
+            x="120"
+            y="248"
+            width="240"
+            height="64"
+            rx="14"
+          />
+          <text x="240" y="280">ハンドラ</text>
+          <rect
+            class="box-peer"
+            x="120"
+            y="362"
+            width="240"
+            height="64"
+            rx="14"
+          />
+          <text x="240" y="394">クライアント（hc）</text>
+          <line class="edge" x1="240" y1="84" x2="240" y2="98" />
+          <line class="edge" x1="240" y1="120" x2="240" y2="134" />
+          <line class="edge" x1="240" y1="198" x2="240" y2="212" />
+          <line class="edge" x1="240" y1="234" x2="240" y2="248" />
+          <line class="edge" x1="240" y1="312" x2="240" y2="326" />
+          <line class="edge" x1="240" y1="348" x2="240" y2="362" />
+          <text class="mark-bad" x="240" y="109">×</text>
+          <text class="mark-bad" x="240" y="223">×</text>
+          <text class="mark-bad" x="240" y="337">×</text>
+          <rect
+            class="chip-bad"
+            x="390"
+            y="91"
+            width="90"
+            height="36"
+            rx="18"
+          />
+          <text class="chip-bad-text" x="435" y="109">any</text>
+          <rect
+            class="chip-bad"
+            x="390"
+            y="205"
+            width="130"
+            height="36"
+            rx="18"
+          />
+          <text class="chip-bad-text" x="455" y="223">手書きの型</text>
+          <rect
+            class="chip-bad"
+            x="390"
+            y="319"
+            width="130"
+            height="36"
+            rx="18"
+          />
+          <text class="chip-bad-text" x="455" y="337">手書きの型</text>
+        </svg>
+      </div>
+      <p class="cap">
+        つなぎ目ごとに型を手で書くか any になり、変更がずれても気づけない
+      </p>
+    </div>
+    <div class="side">
+      <span class="tag after">Hono RPC</span>
+      <div class="panel">
+        <svg
+          viewBox="0 0 560 440"
+          role="img"
+          aria-label="Hono RPC：型が最後までつながる"
+        >
+          <rect
+            class="band-good"
+            x="226"
+            y="10"
+            width="28"
+            height="420"
+            rx="14"
+          />
+          <rect
+            class="box-main"
+            x="120"
+            y="20"
+            width="240"
+            height="64"
+            rx="14"
+          />
+          <text x="240" y="52">ルート定義</text>
+          <rect
+            class="box-main"
+            x="120"
+            y="134"
+            width="240"
+            height="64"
+            rx="14"
+          />
+          <text x="240" y="166">validator</text>
+          <rect
+            class="box-main"
+            x="120"
+            y="248"
+            width="240"
+            height="64"
+            rx="14"
+          />
+          <text x="240" y="280">ハンドラ</text>
+          <rect
+            class="box-peer"
+            x="120"
+            y="362"
+            width="240"
+            height="64"
+            rx="14"
+          />
+          <text x="240" y="394">クライアント（hc）</text>
+          <text class="label-good" x="380" y="223">入力の型</text>
+          <text class="label-good" x="380" y="337">AppType</text>
+        </svg>
+      </div>
+      <p class="cap">
+        validator で決めた入力の型が、AppType を通してクライアントで推論される
+      </p>
+    </div>
+  </div>
+  <div class="legend">
+    <span><span class="sw main"></span>サーバー側</span>
+    <span><span class="sw peer"></span>クライアント側</span>
+    <span><span class="sw good"></span>型がつながっている範囲</span>
+  </div>
+  <p class="note">
+    サーバーで typeof app（AppType）を export し、クライアントは
+    hc&lt;AppType&gt;() に渡すだけです。
+  </p>
+</section>
+<section class="slide">
+  <p class="kicker">② を支える：テストのしやすさ</p>
+  <h2>サーバーを立てずに、アプリへ直接リクエストを渡せる</h2>
+  <div class="compare">
+    <div class="side">
+      <span class="tag">サーバーを立てる</span>
+      <div class="panel">
+        <svg
+          viewBox="0 0 560 440"
+          role="img"
+          aria-label="サーバーを立ててHTTPで呼ぶテスト"
+        >
+          <defs>
+            <marker
+              id="arrow"
+              viewBox="0 0 10 10"
+              refX="9"
+              refY="5"
+              markerWidth="8"
+              markerHeight="8"
+              orient="auto-start-reverse"
+            >
+              <path class="arrow-head" d="M0,0 L10,5 L0,10 z" />
+            </marker>
+          </defs>
+          <rect
+            class="box-main"
+            x="150"
+            y="20"
+            width="260"
+            height="64"
+            rx="14"
+          />
+          <text x="280" y="52">テスト</text>
+          <rect
+            class="box-link"
+            x="150"
+            y="134"
+            width="260"
+            height="64"
+            rx="14"
+          />
+          <text x="280" y="166">サーバー起動</text>
+          <rect
+            class="box-link"
+            x="150"
+            y="248"
+            width="260"
+            height="64"
+            rx="14"
+          />
+          <text x="280" y="280">HTTP</text>
+          <rect
+            class="box-peer"
+            x="150"
+            y="362"
+            width="260"
+            height="64"
+            rx="14"
+          />
+          <text x="280" y="394">アプリ</text>
+          <line
+            class="edge"
+            x1="280"
+            y1="84"
+            x2="280"
+            y2="131"
+            marker-end="url(#arrow)"
+          />
+          <line
+            class="edge"
+            x1="280"
+            y1="198"
+            x2="280"
+            y2="245"
+            marker-end="url(#arrow)"
+          />
+          <line
+            class="edge"
+            x1="280"
+            y1="312"
+            x2="280"
+            y2="359"
+            marker-end="url(#arrow)"
+          />
+        </svg>
+      </div>
+      <p class="cap">
+        ポートを開いてサーバーを起動し、HTTP で呼ぶ（起動と停止の準備が要る）
+      </p>
+    </div>
+    <div class="side">
+      <span class="tag after">app.request()</span>
+      <div class="panel">
+        <svg
+          viewBox="0 0 560 440"
+          role="img"
+          aria-label="app.requestで直接アプリを呼ぶテスト"
+        >
+          <rect
+            class="box-main"
+            x="150"
+            y="20"
+            width="260"
+            height="64"
+            rx="14"
+          />
+          <text x="280" y="52">テスト</text>
+          <rect class="hub" x="150" y="191" width="260" height="64" rx="32" />
+          <text x="280" y="223">app.request()</text>
+          <rect
+            class="box-peer"
+            x="150"
+            y="362"
+            width="260"
+            height="64"
+            rx="14"
+          />
+          <text x="280" y="394">アプリ</text>
+          <line
+            class="edge"
+            x1="280"
+            y1="84"
+            x2="280"
+            y2="188"
+            marker-end="url(#arrow)"
+          />
+          <line
+            class="edge"
+            x1="280"
+            y1="255"
+            x2="280"
+            y2="359"
+            marker-end="url(#arrow)"
+          />
+        </svg>
+      </div>
+      <p class="cap">サーバーなしで Request を渡し、Response を受け取るだけ</p>
+    </div>
+  </div>
+  <div class="legend">
+    <span><span class="sw main"></span>テストコード</span>
+    <span><span class="sw link"></span>テストのための準備</span>
+    <span><span class="sw peer"></span>テストしたいアプリ</span>
+  </div>
+  <p class="note">
+    型付きで呼びたいときは hono/testing の testClient も使えます。
+  </p>
+</section>
+<section class="slide">
+  <p class="kicker">② を支える：軽さ</p>
+  <h2>依存パッケージを持たず、Web標準の上に直接立つ</h2>
+  <div class="compare">
+    <div class="side">
+      <span class="tag">依存が多い構成</span>
+      <div class="panel">
+        <svg
+          viewBox="0 0 560 370"
+          role="img"
+          aria-label="依存が多い構成：依存の先にさらに依存がつながる"
+        >
+          <rect
+            class="box-main"
+            x="160"
+            y="14"
+            width="240"
+            height="56"
+            rx="14"
+          />
+          <text x="280" y="42">フレームワーク</text>
+          <line class="edge" x1="280" y1="70" x2="80" y2="110" />
+          <line class="edge" x1="280" y1="70" x2="280" y2="110" />
+          <line class="edge" x1="280" y1="70" x2="480" y2="110" />
+          <rect
+            class="box-link"
+            x="20"
+            y="110"
+            width="120"
+            height="42"
+            rx="10"
+          />
+          <text class="small" x="80" y="131">依存</text>
+          <rect
+            class="box-link"
+            x="220"
+            y="110"
+            width="120"
+            height="42"
+            rx="10"
+          />
+          <text class="small" x="280" y="131">依存</text>
+          <rect
+            class="box-link"
+            x="420"
+            y="110"
+            width="120"
+            height="42"
+            rx="10"
+          />
+          <text class="small" x="480" y="131">依存</text>
+          <line class="edge" x1="80" y1="152" x2="45" y2="196" />
+          <line class="edge" x1="80" y1="152" x2="135" y2="196" />
+          <line class="edge" x1="280" y1="152" x2="235" y2="196" />
+          <line class="edge" x1="280" y1="152" x2="325" y2="196" />
+          <line class="edge" x1="480" y1="152" x2="425" y2="196" />
+          <line class="edge" x1="480" y1="152" x2="515" y2="196" />
+          <rect class="box-link" x="8" y="196" width="74" height="36" rx="9" />
+          <text class="small" x="45" y="214">依存</text>
+          <rect class="box-link" x="98" y="196" width="74" height="36" rx="9" />
+          <text class="small" x="135" y="214">依存</text>
+          <rect
+            class="box-link"
+            x="198"
+            y="196"
+            width="74"
+            height="36"
+            rx="9"
+          />
+          <text class="small" x="235" y="214">依存</text>
+          <rect
+            class="box-link"
+            x="288"
+            y="196"
+            width="74"
+            height="36"
+            rx="9"
+          />
+          <text class="small" x="325" y="214">依存</text>
+          <rect
+            class="box-link"
+            x="388"
+            y="196"
+            width="74"
+            height="36"
+            rx="9"
+          />
+          <text class="small" x="425" y="214">依存</text>
+          <rect
+            class="box-link"
+            x="478"
+            y="196"
+            width="74"
+            height="36"
+            rx="9"
+          />
+          <text class="small" x="515" y="214">依存</text>
+          <line class="edge-faint" x1="45" y1="232" x2="25" y2="268" />
+          <line class="edge-faint" x1="45" y1="232" x2="65" y2="268" />
+          <line class="edge-faint" x1="235" y1="232" x2="215" y2="268" />
+          <line class="edge-faint" x1="235" y1="232" x2="255" y2="268" />
+          <line class="edge-faint" x1="425" y1="232" x2="405" y2="268" />
+          <line class="edge-faint" x1="515" y1="232" x2="535" y2="268" />
+          <rect class="hub" x="10" y="296" width="540" height="56" rx="14" />
+          <text x="280" y="324">ランタイム</text>
+        </svg>
+      </div>
+      <p class="cap">依存の先にさらに依存がつながり、入るものが増えていく</p>
+    </div>
+    <div class="side">
+      <span class="tag after">Hono</span>
+      <div class="panel">
+        <svg
+          viewBox="0 0 560 370"
+          role="img"
+          aria-label="Hono：依存なしでWeb標準の上に直接立つ"
+        >
+          <rect
+            class="box-main"
+            x="160"
+            y="110"
+            width="240"
+            height="56"
+            rx="14"
+          />
+          <text x="280" y="138">Hono 本体</text>
+          <line class="edge" x1="280" y1="166" x2="280" y2="200" />
+          <rect class="hub" x="40" y="200" width="480" height="70" rx="35" />
+          <text x="280" y="225">Web標準 API</text>
+          <text class="small" x="280" y="253">
+            Request / Response / fetch …
+          </text>
+          <rect class="hub" x="10" y="296" width="540" height="56" rx="14" />
+          <text x="280" y="324">ランタイム</text>
+        </svg>
+      </div>
+      <p class="cap">本体は依存パッケージなし。Web標準 API だけで動く</p>
+    </div>
+  </div>
+  <div class="legend">
+    <span><span class="sw main"></span>フレームワーク本体</span>
+    <span><span class="sw link"></span>依存パッケージ</span>
+    <span><span class="sw hub"></span>土台</span>
+  </div>
+  <p class="note">
+    依存がないので、入れるのは Hono
+    だけ。必要なミドルウェアだけを足していけます。
+  </p>
+  <p class="src">
+    「zero dependencies」「uses only the Web Standard API」は公式 README
+    の記述。hono 5.0.6 の package.json も dependencies は空。
+  </p>
+</section>
+<section class="slide">
+  <p class="kicker">まとめ</p>
+  <h2>Hono を選ぶ理由は 2 つ</h2>
+  <div class="pillars">
+    <div class="pillar">
+      <h3><span class="num">①</span>環境の抽象化</h3>
+      <p>
+        Web標準の Request / Response を土台にして、同じコードを
+        Workers、Deno、Bun、Node.js などで動かせる。
+      </p>
+    </div>
+    <div class="pillar">
+      <h3><span class="num">②</span>枠組みの中でできることが多い</h3>
+      <p>
+        認証・認可、セキュリティ、ロギング、性能、バリデーション、API
+        連携、描画・通信を、ひとつの Hono アプリの中で組み合わせられる。
+      </p>
+      <div class="subs">
+        <span>型がクライアントまでつながる</span
+        ><span>サーバーなしでテストできる</span><span>依存なしで軽い</span>
+      </div>
+    </div>
+  </div>
+</section>

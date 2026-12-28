@@ -1,0 +1,12 @@
+{
+  "name": "@mono-slide/deck",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "parse5": "catalog:"
+  }
+}

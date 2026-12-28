@@ -1,0 +1,449 @@
+:root {
+  --role-main: #6aa5f5;
+  --role-peer: #e57fb5;
+  --role-link: #7d8796;
+  --role-good: #5fd3a3;
+  --role-bad: #ef7b86;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-family: var(--font);
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  padding: 36px 48px;
+  overflow: hidden;
+}
+
+.slide.active {
+  display: flex;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+h1 {
+  margin: 0;
+  font-size: 52px;
+  line-height: 1.3;
+}
+
+h2 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.4;
+}
+
+.lead {
+  margin: 0;
+  color: var(--fg-2);
+  font-size: 20px;
+}
+
+.compare {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.tag {
+  align-self: flex-start;
+  padding: 3px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--fg-2);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tag.after {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.panel svg {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cap {
+  margin: 0;
+  color: var(--fg-2);
+  font-size: 16px;
+}
+
+svg text {
+  fill: var(--fg);
+  font-size: 22px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+svg .t18 {
+  font-size: 18px;
+}
+
+svg .small {
+  fill: var(--fg-2);
+  font-size: 16px;
+}
+
+svg .small.strong {
+  fill: var(--fg);
+}
+
+svg .box-main {
+  fill: var(--surface);
+  stroke: var(--role-main);
+  stroke-width: 3;
+}
+
+svg .box-peer {
+  fill: var(--surface);
+  stroke: var(--role-peer);
+  stroke-width: 3;
+}
+
+svg .box-link {
+  fill: var(--surface);
+  stroke: var(--role-link);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+svg .hub {
+  fill: var(--chip);
+  stroke: var(--role-link);
+  stroke-width: 3;
+}
+
+svg .edge {
+  fill: none;
+  stroke: var(--role-link);
+  stroke-width: 2;
+}
+
+svg .edge-faint {
+  fill: none;
+  stroke: var(--role-link);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+  opacity: 0.5;
+}
+
+svg .arrow-head {
+  fill: var(--role-link);
+}
+
+svg .band-good {
+  fill: var(--role-good);
+}
+
+svg .chip-bad {
+  fill: color-mix(in srgb, var(--role-bad) 14%, var(--surface));
+  stroke: var(--role-bad);
+  stroke-width: 1.5;
+}
+
+svg .chip-bad-text {
+  fill: var(--role-bad);
+  font-size: 16px;
+}
+
+svg .mark-bad {
+  fill: var(--role-bad);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+svg .label-good {
+  fill: var(--role-good);
+  font-size: 16px;
+  text-anchor: start;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  color: var(--fg-2);
+  font-size: 15px;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sw {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 3px solid;
+  border-radius: 3px;
+}
+
+.sw.main {
+  border-color: var(--role-main);
+}
+
+.sw.peer {
+  border-color: var(--role-peer);
+}
+
+.sw.hub {
+  border-color: var(--role-link);
+  border-radius: 50%;
+  background: var(--chip);
+}
+
+.sw.link {
+  border: 2px dashed var(--role-link);
+}
+
+.sw.good {
+  border-color: var(--role-good);
+  background: var(--role-good);
+}
+
+.note {
+  margin: 0;
+  color: var(--fg-2);
+  font-size: 17px;
+}
+
+.src {
+  margin: 0;
+  color: var(--fg-2);
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.core {
+  padding: 8px 16px;
+  border: 1px solid var(--role-main);
+  border-radius: 12px;
+  background: var(--chip);
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.group {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.group h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.c {
+  padding: 1px 10px;
+  border: 1.5px solid var(--role-main);
+  border-radius: 999px;
+  color: var(--fg);
+  font-size: 14px;
+  font-style: normal;
+}
+
+.c.ext {
+  border-style: dashed;
+  border-color: var(--role-peer);
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.pillar {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.pillar h3 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.pillar p {
+  margin: 0 0 12px;
+  color: var(--fg-2);
+  font-size: 18px;
+}
+
+.num {
+  margin-right: 6px;
+  color: var(--accent);
+}
+
+.subs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.subs span {
+  padding: 3px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip);
+  font-size: 16px;
+}
+
+@media (orientation: portrait) {
+  .slide {
+    gap: 16px;
+    padding: 48px 36px;
+  }
+
+  .kicker {
+    font-size: 20px;
+  }
+
+  h1 {
+    font-size: 56px;
+  }
+
+  h2 {
+    font-size: 38px;
+  }
+
+  .lead {
+    font-size: 24px;
+  }
+
+  .compare {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .tag {
+    font-size: 20px;
+  }
+
+  .cap {
+    font-size: 21px;
+  }
+
+  .legend {
+    font-size: 20px;
+  }
+
+  .sw {
+    width: 18px;
+    height: 18px;
+  }
+
+  .note {
+    font-size: 22px;
+  }
+
+  .src {
+    font-size: 17px;
+  }
+
+  .core {
+    font-size: 22px;
+  }
+
+  .groups {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .group h3 {
+    font-size: 26px;
+  }
+
+  .c {
+    font-size: 17px;
+  }
+
+  .pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .pillar h3 {
+    font-size: 32px;
+  }
+
+  .pillar p {
+    font-size: 22px;
+  }
+
+  .subs span {
+    font-size: 20px;
+  }
+}
