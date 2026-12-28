@@ -1,0 +1,134 @@
+# mono-slide 仕様
+
+AI に書かせた HTML（SVG の図を含む）のスライドを、共通の枠に埋め込んで公開するためのサイトの仕様。
+ここに書いてあることは 2026-12-28 時点で決まった内容で、それぞれの決定の理由と比べた案は [docs/adr/](adr/) にある。
+
+## ドキュメントの運用
+
+- この仕様は `docs/spec.md` にまとめる。
+- 何かを作るたび・決めるたびに、その決定を `docs/adr/` に ADR として 1 決定 1 ファイルで追加する。
+- ADR の書き方と運用は [MADR 4.0.0](https://adr.github.io/madr/) に合わせる。詳しくは [docs/adr/README.md](adr/README.md)。
+- 仕様が変わったら、ADR を追加したうえでこのファイルも直す。
+
+## 全体の形
+
+- スライドは「枠」と「中身」に分ける。（[ADR-0001](adr/0001-embed-ai-written-html-content-in-sandboxed-iframe.md)）
+  - 枠：ページ送り、進捗バー、舞台の縮小表示、OGP など、デッキに依存しない部分。mono-slide が持つ。
+  - 中身：スライド本文の HTML と SVG の図。AI に書かせる。
+- 中身を HTML にするのは、SVG の図を AI に描かせるため。
+- 中身は sandbox 付きの iframe に入れ、枠とは postMessage でやりとりする。
+  - やりとりするのは「◯枚目を表示する」「全部で◯枚ある」「キー入力の転送」。
+  - メッセージの形式と、sandbox で何を許すかは未決（下の「未決のこと」）。
+
+## ページと URL
+
+（[ADR-0011](adr/0011-use-nanoid-like-deck-ids-in-urls.md)、[ADR-0012](adr/0012-provide-list-settings-and-deck-pages.md)）
+
+| ページ | URL | 内容 |
+| --- | --- | --- |
+| 一覧 | `/` | デッキの一覧。deck.json のタグで絞り込める |
+| 設定 | `/settings` | アクセントカラーの切り替え |
+| デッキ | `/<ID>/#<番号>` | 1 つのデッキ。何枚目かは `#番号` で表す |
+
+- 公開 URL は `https://slide.taka1156.site/`。設定 1 か所に書き、og:url・og:image などの絶対 URL はそこから作る。（[ADR-0014](adr/0014-set-site-url-in-one-place.md)）
+
+## スライドの見せ方
+
+- 操作はページ送りだけ。スライドの中に切り替えボタンなどの操作は置かない。（[ADR-0002](adr/0002-limit-interaction-to-page-navigation.md)）
+- 比較（以前と以後など）は、同じスライドの中に横に並べる。
+- 舞台（スライド 1 枚の大きさ）は 2 種類で、画面に合わせて舞台ごと縮小・拡大し、スクロールは出さない。（[ADR-0003](adr/0003-scale-fixed-size-stage-without-scrolling.md)）
+  - 横長の画面：1280×720（比較は左右に並べる）
+  - 縦長の画面：720×1280（比較は上下に並べる）
+- ページ送りは、前後ボタン、← → キー、`#番号` で行う。
+- 進捗バーは動画プレイヤーのように操作でき、`input type="range"` で作る。ページ送りと進捗バーは別の部品として分ける。（[ADR-0004](adr/0004-separate-page-navigation-and-range-progress-bar.md)）
+
+## デッキの形式
+
+（[ADR-0010](adr/0010-keep-deck-metadata-in-deck-json.md)、[ADR-0011](adr/0011-use-nanoid-like-deck-ids-in-urls.md)、[ADR-0013](adr/0013-add-new-script-to-create-decks.md)）
+
+```text
+decks/
+  <ID>/
+    deck.json   … デッキの情報（タイトル・説明・日付・タグなど）
+    中身の HTML … スライド本文（AI が書く）
+```
+
+- デッキの情報（タイトル・説明・日付・タグなど）は deck.json に書き、中身の HTML とは分ける。一覧ページ・OGP・title タグは deck.json から作る。
+- ID は nanoid 相当のものを自前で作る（`crypto.getRandomValues` を使い、依存は入れない）。フォルダ名と URL に使う。
+- 検索しやすさは ID では落ちるので、deck.json にタグを入れて一覧で絞り込めるようにする。
+- 新しいデッキは `pnpm new` で作る（ID を発行して `decks/<ID>/` にひな形を作る）。人間も使う。
+- deck.json の項目の細かい形と中身 HTML のファイル名は、実装するときに決めて ADR に残す。
+
+## 図の色
+
+（[ADR-0015](adr/0015-limit-figure-colors-to-five-roles.md)）
+
+- テキストとアクセント以外の図の色は自由にしてよいが、使ってよい色は次の 5 つの役割に限る。図ごとに増やすことは原則しない。
+- テキストとアクセントは mono-kit のトークンに従う。
+
+| 役割 | 色 | 使いどころ（Hono のスライドでの例） |
+| --- | --- | --- |
+| 主役 | `#6aa5f5`（青） | 中心になるもの（アプリ、本体同梱のミドルウェア） |
+| 相手 | `#e57fb5`（ピンク） | 相手側・外側のもの（ランタイム、別パッケージ） |
+| つなぎ | `#7d8796`（灰） | つなぐ線、ハブ、補助的な箱 |
+| 良い | `#5fd3a3`（緑） | うまくいく側（型が最後まで通る線） |
+| 悪い | `#ef7b86`（赤） | うまくいかない側（型が切れる札や ×） |
+
+## 検品（バリデーション）
+
+（[ADR-0016](adr/0016-validate-decks-at-build-and-pre-push.md)）
+
+- 静的な検品を組み込み、違反があればビルドを失敗させる。
+- 同じ検品をローカルの pre-push フックでも必須にする（`.githooks/pre-push` を置き、`prepare` で git の hooksPath に向ける）。
+- 検品する内容：
+  - deck.json の形（必須項目、ID の形、タグ）
+  - 色の直書きがないこと（使えるのは 5 役割とテキスト・アクセントだけ）
+  - 構造（`section class="slide"` の並び、`script` がないこと、許可した要素だけであること）
+  - SVG の文字の最小サイズ
+- 1 枚が舞台に収まっているかの確認は、実際に描画しないと分からないのでブラウザでの確認になり、後回しにする。
+
+## OGP
+
+（[ADR-0009](adr/0009-generate-ogp-images-at-build-with-satori-and-resvg.md)）
+
+- デッキごとの OGP 画像は、ビルド時に deck.json から satori と resvg で自動生成する。
+- OGP のタグ（og:title・og:description・og:url・og:image・twitter:card など）は枠の HTML に出す。読み取り側は iframe の中を見ないため。
+- og:url と og:image は公開 URL を使った絶対 URL にする。
+
+## 技術
+
+（[ADR-0005](adr/0005-load-mono-kit-from-cp.md)、[ADR-0006](adr/0006-add-new-components-to-mono-kit.md)、[ADR-0007](adr/0007-use-hono-vite-plus-and-pnpm.md)、[ADR-0008](adr/0008-build-static-pages-with-hono-ssg.md)）
+
+- Hono、hono/jsx/dom、Vite+、pnpm を使う。ブランチは master。
+- 一覧・設定・デッキのページは Hono の SSG（hono/ssg）でビルド時に HTML にし、ページ送りや設定の切り替えだけ hono/jsx/dom で動かす。Workers の静的アセットとして配る。
+- ベースの部品は mono-kit を使い、`mono-kit.taka1156.site` の `/cp/` から読み込む。
+- mono-kit にない部品（進捗バーのレンジ、アクセントのスウォッチ）は mono-kit に部品として足す（mono-kit 側はブランチと PR で、マージは Taka）。
+
+### package.json の scripts
+
+Taka の標準の組み合わせに `new` を足す。
+
+| script | 中身 |
+| --- | --- |
+| `check` | `vp check` |
+| `fix` | `vp check --fix` |
+| `test` | `vp test run` |
+| `dev` | `vp dev` |
+| `build` | `vp build` |
+| `preview` | `vp preview` |
+| `new` | 新しいデッキを作る |
+
+## スキル
+
+（[ADR-0017](adr/0017-document-deck-rules-in-a-skill.md)）
+
+- 中身を AI に書かせるためのスキルを置き、仕様、OGP、中身のフォーマット、色の決まりを書く。
+
+## 未決のこと
+
+- iframe と枠のメッセージの形式、sandbox で何を許すか。
+- deck.json の項目の細かい形と中身 HTML のファイル名。
+- 1 枚が舞台に収まっているかをブラウザで確かめる方法。
+- 最初のデッキに 2026-12-28 の Hono のスライドを移すかどうか（案として出ているが、まだ決めていない）。
+- 作る順番（mono-kit の部品から始めて mono-slide を並行して進める案が出ているが、まだ決めていない）。
+- Vite+ 自体に pre-push の仕組みがあるかは未確認。
