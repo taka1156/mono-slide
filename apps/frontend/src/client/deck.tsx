@@ -21,6 +21,17 @@ const showRotateHint = (region: HTMLElement): void => {
 
 const Viewer = ({ deck }: { deck: DeckData }) => (
   <>
+    <mk-app-bar id="head" class="deck-head">
+      <a slot="brand" href="/">
+        mono-slide
+      </a>
+      <mk-link slot="actions" href="/">
+        一覧
+      </mk-link>
+      <mk-link slot="actions" href="/settings">
+        設定
+      </mk-link>
+    </mk-app-bar>
     <div class="viewport">
       <div class="stage">
         <iframe
@@ -45,6 +56,14 @@ const Viewer = ({ deck }: { deck: DeckData }) => (
       <span id="count" class="count" />
       <mk-button id="next" label="次のスライド">
         →
+      </mk-button>
+      <mk-button
+        id="toggle-head"
+        variant="secondary"
+        label="ヘッダーを隠す"
+        expanded="true"
+      >
+        ☰
       </mk-button>
     </nav>
     <mk-toast-region id="toasts" placement="top-end" />
@@ -77,7 +96,19 @@ export const mountDeck = (root: HTMLElement, deck: DeckData): void => {
   const count = root.querySelector<HTMLElement>("#count");
   const prev = root.querySelector<HTMLElement>("#prev");
   const next = root.querySelector<HTMLElement>("#next");
-  if (!viewport || !stage || !frame || !seek || !count || !prev || !next) {
+  const head = root.querySelector<HTMLElement>("#head");
+  const toggleHead = root.querySelector<HTMLElement>("#toggle-head");
+  if (
+    !viewport ||
+    !stage ||
+    !frame ||
+    !seek ||
+    !count ||
+    !prev ||
+    !next ||
+    !head ||
+    !toggleHead
+  ) {
     return;
   }
   const accent = loadAccent();
@@ -97,6 +128,7 @@ export const mountDeck = (root: HTMLElement, deck: DeckData): void => {
   };
 
   const fit = (): void => {
+    viewport.style.top = head.hidden ? "0" : `${head.offsetHeight}px`;
     const w = viewport.clientWidth;
     const h = viewport.clientHeight;
     frame.width = String(size.width);
@@ -131,6 +163,15 @@ export const mountDeck = (root: HTMLElement, deck: DeckData): void => {
     show(fromHash());
   };
 
+  toggleHead.addEventListener("click", () => {
+    head.hidden = !head.hidden;
+    toggleHead.setAttribute("expanded", String(!head.hidden));
+    toggleHead.setAttribute(
+      "label",
+      head.hidden ? "ヘッダーを出す" : "ヘッダーを隠す",
+    );
+    fit();
+  });
   frame.addEventListener("load", attach);
   prev.addEventListener("click", () => show(index - 1));
   next.addEventListener("click", () => show(index + 1));
@@ -148,6 +189,7 @@ export const mountDeck = (root: HTMLElement, deck: DeckData): void => {
   });
   document.addEventListener("keydown", onKey);
   window.addEventListener("resize", fit);
+  new ResizeObserver(fit).observe(head);
   fit();
   const toasts = root.querySelector<HTMLElement>("#toasts");
   if (toasts && window.matchMedia(narrowPortrait).matches) {

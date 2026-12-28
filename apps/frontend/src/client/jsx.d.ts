@@ -12,7 +12,13 @@ type Base = {
 declare module "hono/jsx" {
   namespace JSX {
     interface IntrinsicElements {
-      "mk-button": Base & { label?: string; disabled?: boolean };
+      "mk-button": Base & {
+        label?: string;
+        disabled?: boolean;
+        variant?: string;
+        expanded?: string;
+      };
+      "mk-app-bar": Base;
       "mk-seek": Base & {
         value?: string;
         min?: string;

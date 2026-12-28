@@ -156,7 +156,7 @@ Taka の標準の組み合わせに `new` を足す。
 - デッキの deck.json と slides.html も `vp fmt` で整える。（[ADR-0037](adr/0037-format-deck-files-with-vp-fmt.md)）
 - OGP 画像は暗い背景にサイト名、タイトル、説明、タグを載せたカードにする。（[ADR-0038](adr/0038-design-the-ogp-card.md)）
 - アクセントカラーは localStorage の `mono-slide:accent` に覚え、枠と iframe の中の両方に入れる。選んでいないときは cyan にし、SSG の html にも最初から `data-accent="cyan"` を付ける。（[ADR-0042](adr/0042-default-the-accent-to-cyan.md)）
-- 一覧と設定のページを互いにリンクし、デッキのページにはリンクを置かない。（[ADR-0040](adr/0040-link-the-list-and-settings-pages.md)）
+- 一覧と設定のページは互いにリンクする。デッキのページには mono-kit の mk-app-bar のヘッダーを置き、サイト名と「一覧」「設定」へのリンクを出す。ヘッダーは下の帯の右端のボタンで隠したり出したりでき、隠した状態は覚えずに毎回出した状態で開く。（[ADR-0047](adr/0047-add-a-hideable-header-to-the-deck-page.md)）
 
 ## 未決のこと
 

@@ -12,6 +12,24 @@ body[data-page="deck"] {
   overflow: hidden;
 }
 
+.deck-head {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+}
+
+.deck-head[hidden] {
+  display: none;
+}
+
+.deck-head a[slot="brand"] {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .viewport {
   position: fixed;
   inset: 0 0 52px;
