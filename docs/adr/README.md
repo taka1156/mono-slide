@@ -1,6 +1,8 @@
 # Decisions
 
-mono-slide の決定記録（ADR）を置く場所。書き方と運用は [MADR 4.0.0](https://adr.github.io/madr/) に合わせる。
+mono-slide の決定記録（ADR）を置く場所。書き方と運用は [MADR 4.0.0](https://adr.github.io/madr/) を厳守する。
+
+正本は [docs/spec.md](../spec.md) で、ADR には決定に至った議論の道筋を書く。決まりの詳細は [spec-adr スキル](../../.claude/skills/spec-adr/SKILL.md)。
 
 ## 運用
 
@@ -48,3 +50,4 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0015](0015-limit-figure-colors-to-five-roles.md) | 図の色は 5 つの役割に限る |
 | [0016](0016-validate-decks-at-build-and-pre-push.md) | 検品をビルドと pre-push の両方で必須にする |
 | [0017](0017-document-deck-rules-in-a-skill.md) | 中身の決まりをスキルに書く |
+| [0018](0018-make-spec-the-source-of-truth-and-document-it-in-a-skill.md) | spec を正本にし、spec と ADR の決まりをスキルに書く |

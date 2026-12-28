@@ -5,9 +5,10 @@ AI に書かせた HTML（SVG の図を含む）のスライドを、共通の�
 
 ## ドキュメントの運用
 
-- この仕様は `docs/spec.md` にまとめる。
+- この仕様（`docs/spec.md`）が正本。`docs/adr/` の ADR には、決定に至った議論の道筋を書く。（[ADR-0018](adr/0018-make-spec-the-source-of-truth-and-document-it-in-a-skill.md)）
 - 何かを作るたび・決めるたびに、その決定を `docs/adr/` に ADR として 1 決定 1 ファイルで追加する。
-- ADR の書き方と運用は [MADR 4.0.0](https://adr.github.io/madr/) に合わせる。詳しくは [docs/adr/README.md](adr/README.md)。
+- ADR は [MADR 4.0.0](https://adr.github.io/madr/) を厳守する。詳しくは [docs/adr/README.md](adr/README.md)。
+- この決まりは英語のスキル `.claude/skills/spec-adr/SKILL.md` に書いてある。
 - 仕様が変わったら、ADR を追加したうえでこのファイルも直す。
 
 ## 全体の形
