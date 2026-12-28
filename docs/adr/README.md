@@ -81,3 +81,5 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0045](0045-suggest-rotating-on-narrow-portrait-screens.md) | 幅 600px 以下の縦向きの画面では、横にするよう案内を出す（ADR-0046 で置き換え） |
 | [0046](0046-show-the-rotate-hint-as-a-toast.md) | 横にするよう案内は mk-toast で数秒出し、×でも消せるようにする |
 | [0047](0047-add-a-hideable-header-to-the-deck-page.md) | デッキのページに、ボタンで隠せるヘッダーを置く |
+| [0048](0048-add-the-safe-area-to-the-bottom-bar-height.md) | 下の帯の高さに、画面下の余白を足す |
+| [0049](0049-recompute-the-stage-scale-with-resizeobserver.md) | 舞台の倍率は、表示領域を ResizeObserver で見張って計算し直す |

@@ -32,7 +32,7 @@ body[data-page="deck"] {
 
 .viewport {
   position: fixed;
-  inset: 0 0 52px;
+  inset: 0 0 calc(52px + env(safe-area-inset-bottom));
   overflow: hidden;
 }
 
@@ -56,7 +56,7 @@ body[data-page="deck"] {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 52px;
+  height: calc(52px + env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
   gap: var(--space-4);

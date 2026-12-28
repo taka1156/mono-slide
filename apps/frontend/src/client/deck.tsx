@@ -188,8 +188,9 @@ export const mountDeck = (root: HTMLElement, deck: DeckData): void => {
     }
   });
   document.addEventListener("keydown", onKey);
-  window.addEventListener("resize", fit);
-  new ResizeObserver(fit).observe(head);
+  const observer = new ResizeObserver(fit);
+  observer.observe(viewport);
+  observer.observe(head);
   fit();
   const toasts = root.querySelector<HTMLElement>("#toasts");
   if (toasts && window.matchMedia(narrowPortrait).matches) {
