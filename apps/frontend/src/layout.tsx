@@ -1,6 +1,6 @@
 import { raw } from "hono/html";
 import type { Child } from "hono/jsx";
-import { monoKit, siteName } from "./site.ts";
+import { defaultAccent, monoKit, siteName } from "./site.ts";
 
 type Og = { title: string; description: string; url: string; image?: string };
 
@@ -25,7 +25,7 @@ export const Layout = ({
 }) => (
   <>
     {raw("<!doctype html>")}
-    <html lang="ja">
+    <html lang="ja" data-accent={defaultAccent}>
       <head>
         <meta charset="utf-8" />
         <meta

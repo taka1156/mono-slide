@@ -1,3 +1,5 @@
+import { defaultAccent } from "../site.ts";
+
 export const accents = [
   { value: "teal", label: "Teal" },
   { value: "cyan", label: "Cyan" },
@@ -13,12 +15,12 @@ const key = "mono-slide:accent";
 const isAccent = (value: string | null): value is string =>
   value !== null && accents.some((accent) => accent.value === value);
 
-export const loadAccent = (): string | undefined => {
+export const loadAccent = (): string => {
   try {
     const value = localStorage.getItem(key);
-    return isAccent(value) ? value : undefined;
+    return isAccent(value) ? value : defaultAccent;
   } catch {
-    return undefined;
+    return defaultAccent;
   }
 };
 
@@ -30,10 +32,6 @@ export const saveAccent = (value: string): void => {
   }
 };
 
-export const applyAccent = (doc: Document, value: string | undefined): void => {
-  if (value) {
-    doc.documentElement.dataset.accent = value;
-  } else {
-    delete doc.documentElement.dataset.accent;
-  }
+export const applyAccent = (doc: Document, value: string): void => {
+  doc.documentElement.dataset.accent = value;
 };

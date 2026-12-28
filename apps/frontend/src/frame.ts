@@ -1,5 +1,5 @@
 import type { Deck } from "@mono-slide/deck";
-import { monoKit } from "./site.ts";
+import { defaultAccent, monoKit } from "./site.ts";
 
 const escapeText = (text: string): string =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
@@ -7,7 +7,7 @@ const escapeText = (text: string): string =>
 export const framePage = (deck: Deck): string =>
   [
     "<!doctype html>",
-    '<html lang="ja">',
+    `<html lang="ja" data-accent="${defaultAccent}">`,
     "<head>",
     '<meta charset="utf-8">',
     `<title>${escapeText(deck.title)}</title>`,
