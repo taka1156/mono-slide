@@ -33,6 +33,20 @@ body[data-page="deck"] {
   border: 0;
 }
 
+.rotate-hint {
+  display: none;
+}
+
+@media (orientation: portrait) and (max-width: 600px) {
+  .rotate-hint {
+    display: block;
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+  }
+}
+
 .nav {
   position: fixed;
   left: 0;

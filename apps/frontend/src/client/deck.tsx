@@ -8,6 +8,9 @@ const framePadding = 16;
 const Viewer = ({ deck }: { deck: DeckData }) => (
   <>
     <div class="viewport">
+      <mk-callout class="rotate-hint" kind="info">
+        横にすると大きく見られます
+      </mk-callout>
       <div class="stage">
         <iframe
           src={`/${deck.id}/frame.html`}

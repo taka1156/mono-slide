@@ -78,3 +78,4 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0042](0042-default-the-accent-to-cyan.md) | アクセントカラーは localStorage に覚え、選んでいないときは cyan にする |
 | [0043](0043-draw-a-frame-around-the-stage.md) | 舞台のまわりにスライドの枠を描く |
 | [0044](0044-use-one-16x9-stage-in-portrait-too.md) | 舞台を 1280×720 の 1 種類にし、縦長の画面でも小さく出す |
+| [0045](0045-suggest-rotating-on-narrow-portrait-screens.md) | 幅 600px 以下の縦向きの画面では、横にするよう案内を出す |
