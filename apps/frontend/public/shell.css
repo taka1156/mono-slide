@@ -23,6 +23,9 @@ body[data-page="deck"] {
   left: 50%;
   top: 50%;
   transform-origin: center center;
+  overflow: hidden;
+  border-radius: calc(var(--radius-md) / var(--scale, 1));
+  outline: calc(1px / var(--scale, 1)) solid var(--line);
 }
 
 .stage iframe {

@@ -36,7 +36,7 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0000](0000-use-markdown-architectural-decision-records.md) | 決定の記録に MADR 4.0.0 を使う |
 | [0001](0001-embed-ai-written-html-content-in-sandboxed-iframe.md) | AI が書いた HTML の中身を sandbox 付き iframe に埋め込む（ADR-0033 で置き換え） |
 | [0002](0002-limit-interaction-to-page-navigation.md) | スライドの操作はページ送りだけにし、比較は同じスライドに横に並べる |
-| [0003](0003-scale-fixed-size-stage-without-scrolling.md) | 決まった大きさの舞台を画面に合わせて縮小し、スクロールを出さない |
+| [0003](0003-scale-fixed-size-stage-without-scrolling.md) | 決まった大きさの舞台を画面に合わせて縮小し、スクロールを出さない（ADR-0044 で置き換え） |
 | [0004](0004-separate-page-navigation-and-range-progress-bar.md) | ページ送りと range の進捗バーを別の部品にする |
 | [0005](0005-load-mono-kit-from-cp.md) | mono-kit は /cp/ から読み込む |
 | [0006](0006-add-new-components-to-mono-kit.md) | 新しく要る部品は mono-kit に足す |
@@ -72,6 +72,9 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0036](0036-filter-the-list-by-tag-with-query-links.md) | 一覧のタグの絞り込みは ?tag= のリンクで行う |
 | [0037](0037-format-deck-files-with-vp-fmt.md) | デッキの deck.json と slides.html も vp fmt で整える |
 | [0038](0038-design-the-ogp-card.md) | OGP 画像はサイト名、タイトル、説明、タグを載せたカードにする |
-| [0039](0039-store-the-accent-in-local-storage.md) | アクセントカラーはブラウザの localStorage に覚える |
+| [0039](0039-store-the-accent-in-local-storage.md) | アクセントカラーはブラウザの localStorage に覚える（ADR-0042 で置き換え） |
 | [0040](0040-link-the-list-and-settings-pages.md) | 一覧と設定のページを互いにリンクし、デッキのページにはリンクを置かない |
 | [0041](0041-name-the-worker-slide.md) | Worker の名前を slide にする |
+| [0042](0042-default-the-accent-to-cyan.md) | アクセントカラーは localStorage に覚え、選んでいないときは cyan にする |
+| [0043](0043-draw-a-frame-around-the-stage.md) | 舞台のまわりにスライドの枠を描く |
+| [0044](0044-use-one-16x9-stage-in-portrait-too.md) | 舞台を 1280×720 の 1 種類にし、縦長の画面でも小さく出す |

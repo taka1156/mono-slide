@@ -2,8 +2,8 @@ import { render } from "hono/jsx/dom";
 import { applyAccent, loadAccent } from "./accent.ts";
 import type { DeckData } from "./data.ts";
 
-const landscape = { width: 1280, height: 720 };
-const portrait = { width: 720, height: 1280 };
+const size = { width: 1280, height: 720 };
+const framePadding = 16;
 
 const Viewer = ({ deck }: { deck: DeckData }) => (
   <>
@@ -84,12 +84,13 @@ export const mountDeck = (root: HTMLElement, deck: DeckData): void => {
   const fit = (): void => {
     const w = viewport.clientWidth;
     const h = viewport.clientHeight;
-    const size = w < h ? portrait : landscape;
     frame.width = String(size.width);
     frame.height = String(size.height);
     stage.style.width = `${size.width}px`;
     stage.style.height = `${size.height}px`;
-    const scale = Math.min(w / size.width, h / size.height);
+    const room = 2 * framePadding;
+    const scale = Math.min((w - room) / size.width, (h - room) / size.height);
+    stage.style.setProperty("--scale", String(scale));
     stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
   };
 

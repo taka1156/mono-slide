@@ -37,9 +37,8 @@ AI に書かせた HTML（SVG の図を含む）のスライドを、共通の�
 
 - 操作はページ送りだけ。スライドの中に切り替えボタンなどの操作は置かない。（[ADR-0002](adr/0002-limit-interaction-to-page-navigation.md)）
 - 比較（以前と以後など）は、同じスライドの中に横に並べる。
-- 舞台（スライド 1 枚の大きさ）は 2 種類で、画面に合わせて舞台ごと縮小・拡大し、スクロールは出さない。（[ADR-0003](adr/0003-scale-fixed-size-stage-without-scrolling.md)）
-  - 横長の画面：1280×720（比較は左右に並べる）
-  - 縦長の画面：720×1280（比較は上下に並べる）
+- 舞台（スライド 1 枚の大きさ）は 1280×720（16:9）の 1 種類で、画面に合わせて舞台ごと縮小・拡大し、スクロールは出さない。縦長の画面でも同じ舞台を小さく出し、上下に余白を出す。比較はいつも左右に並べる。（[ADR-0044](adr/0044-use-one-16x9-stage-in-portrait-too.md)）
+- 舞台のまわりには mono-kit の `--line` の線と `--radius-md` の角丸の枠を描き、画面の端から 16px 離す。（[ADR-0043](adr/0043-draw-a-frame-around-the-stage.md)）
 - ページ送りは、前後ボタン、← → キー、`#番号` で行う。
 - 進捗バーは動画プレイヤーのように操作でき、`input type="range"` で作る。ページ送りと進捗バーは別の部品として分ける。（[ADR-0004](adr/0004-separate-page-navigation-and-range-progress-bar.md)）
 
@@ -155,7 +154,7 @@ Taka の標準の組み合わせに `new` を足す。
 - 一覧のタグの絞り込みは `/?tag=<タグ>` のリンクで行う。（[ADR-0036](adr/0036-filter-the-list-by-tag-with-query-links.md)）
 - デッキの deck.json と slides.html も `vp fmt` で整える。（[ADR-0037](adr/0037-format-deck-files-with-vp-fmt.md)）
 - OGP 画像は暗い背景にサイト名、タイトル、説明、タグを載せたカードにする。（[ADR-0038](adr/0038-design-the-ogp-card.md)）
-- アクセントカラーは localStorage の `mono-slide:accent` に覚え、枠と iframe の中の両方に入れる。（[ADR-0039](adr/0039-store-the-accent-in-local-storage.md)）
+- アクセントカラーは localStorage の `mono-slide:accent` に覚え、枠と iframe の中の両方に入れる。選んでいないときは cyan にし、SSG の html にも最初から `data-accent="cyan"` を付ける。（[ADR-0042](adr/0042-default-the-accent-to-cyan.md)）
 - 一覧と設定のページを互いにリンクし、デッキのページにはリンクを置かない。（[ADR-0040](adr/0040-link-the-list-and-settings-pages.md)）
 
 ## 未決のこと

@@ -47,11 +47,10 @@ Exactly these five fields, all required. Any other field fails validation.
 
 ## The stage
 
-- A slide is drawn on a fixed stage and scaled to fit the screen with no scrolling.
-  - Landscape screens: 1280×720. Comparisons sit side by side.
-  - Portrait screens: 720×1280. frame.css stacks comparisons and enlarges text with
-    `@media (orientation: portrait)`; the iframe itself is portrait then.
-- Every slide must fit both stages. This is not validated yet (it needs a browser), so keep each
+- A slide is drawn on one fixed 1280×720 (16:9) stage and scaled to fit the screen with no
+  scrolling. On a portrait screen the same stage is shown smaller, with space above and below.
+  Comparisons always sit side by side.
+- Every slide must fit the stage. This is not validated yet (it needs a browser), so keep each
   slide short and let `.panel svg` shrink to the space it has.
 - SVG text must be at least 16 in stage units (`font-size` as a number or px).
 
@@ -97,4 +96,4 @@ Nothing to write. The build makes `/<ID>/ogp.png` and the OGP tags from deck.jso
 - `node tools/deck/src/validate.ts` checks every deck. It also runs in the pre-push hook, and the
   build fails on the same problems.
 - Run `pnpm check` and `pnpm build` before pushing. `pnpm dev` shows the site locally; open the deck
-  in both a landscape and a portrait window to check that every slide fits.
+  in a browser window to check that every slide fits.
