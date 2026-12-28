@@ -25,7 +25,9 @@ description: >
 
 ## ADRs must strictly follow MADR 4.0.0
 
-These are hard rules. The official MADR 4.0.0 templates are in `docs/adr/` and must not be edited:
+These are hard rules. The only deliberate difference is that headings and fixed phrases are written in
+Japanese (see the translation table). The official MADR 4.0.0 templates are in `docs/adr/` and must not
+be edited:
 `adr-template.md`, `adr-template-minimal.md`, `adr-template-bare.md`, `adr-template-bare-minimal.md`
 and `.markdownlint.yml`. Documentation: <https://adr.github.io/madr/>.
 
@@ -37,16 +39,32 @@ and `.markdownlint.yml`. Documentation: <https://adr.github.io/madr/>.
 
 ### Structure
 
-- Start from one of the template files. Keep its section headings exactly as written and in the same
-  order. Do not rename, translate, reorder or add sections.
-- The mandatory parts are the title (`# ...`), `## Context and Problem Statement`,
-  `## Considered Options` and `## Decision Outcome`. Optional sections (`## Decision Drivers`,
-  `### Consequences`, `### Confirmation`, `## Pros and Cons of the Options`, `## More Information`)
-  may be left out entirely, but not changed.
-- `## Decision Outcome` starts with `Chosen option: "{title of option}", because {justification}.`,
-  using the exact title of one of the listed options.
-- Consequences and pros/cons are list items that start with `Good, because`, `Neutral, because` or
-  `Bad, because`.
+- Start from one of the official template files. Keep its sections in the same order and do not add
+  sections. Write every heading and fixed phrase with the Japanese translation in the table below,
+  exactly as written there (Taka's decision, ADR-0021).
+- The mandatory parts are the title (`# ...`, written in Japanese), `## 背景と問題`, `## 検討した選択肢`
+  and `## 決定`. Optional sections may be left out entirely, but not renamed.
+- `## 決定` starts with `採用した選択肢:「{title of option}」。理由: {justification}`, using the exact
+  title of one of the listed options.
+- Consequences and pros/cons are list items that start with `良い点:`, `どちらでもない点:` or
+  `悪い点:`.
+
+#### Translation table
+
+| MADR 4.0.0 template | Write as |
+| --- | --- |
+| `## Context and Problem Statement` | `## 背景と問題` |
+| `## Decision Drivers` | `## 決定の要因` |
+| `## Considered Options` | `## 検討した選択肢` |
+| `## Decision Outcome` | `## 決定` |
+| `### Consequences` | `### 結果` |
+| `### Confirmation` | `### 確認方法` |
+| `## Pros and Cons of the Options` | `## 選択肢ごとの長所と短所` |
+| `## More Information` | `## 補足` |
+| `Chosen option: "X", because Y.` | `採用した選択肢:「X」。理由: Y` |
+| `Good, because` | `良い点:` |
+| `Neutral, because` | `どちらでもない点:` |
+| `Bad, because` | `悪い点:` |
 
 ### Front matter
 
@@ -63,14 +81,14 @@ and `.markdownlint.yml`. Documentation: <https://adr.github.io/madr/>.
 
 ## Content of an ADR
 
-- List the options that were actually discussed in `## Considered Options`. Do not invent options
+- List the options that were actually discussed in `## 検討した選択肢`. Do not invent options
   that nobody raised.
 - In the justification, say who decided and give their reason. Do not add reasons they did not give.
 - Do not record a proposal that was never answered as a decision.
 
 ## Language
 
-- Only skills are written in English. `docs/spec.md` and ADR bodies are written in Japanese.
-- Because MADR 4.0.0 is followed strictly, ADR section headings, front matter keys and values, and the
-  fixed phrases (`Chosen option`, `Good, because`, ...) stay exactly as in the official template, in
-  English. ADR file names stay lowercase English words joined with dashes.
+- Only skills are written in English. `docs/spec.md` and ADRs (title, headings, fixed phrases and body)
+  are written in Japanese.
+- These stay in English, because they are not headings: front matter keys and `status` values
+  (machine-read; `superseded by ADR-NNNN` links ADRs), and ADR file names (MADR naming rule).

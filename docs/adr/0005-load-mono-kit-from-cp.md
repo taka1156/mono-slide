@@ -4,23 +4,23 @@ date: 2026-12-28
 decision-makers: Taka
 ---
 
-# Load mono-kit from /cp/
+# mono-kit は /cp/ から読み込む
 
-## Context and Problem Statement
+## 背景と問題
 
 ベースの部品には mono-kit を使う（Taka）。
 mono-kit をどう読み込むか。npm での配布は以前に保留になっている。
 
-## Considered Options
+## 検討した選択肢
 
 * `mono-kit.taka1156.site` の `/cp/` からトークンと部品のスクリプトを読み込む
 * Git の依存として入れる
 
-## Decision Outcome
+## 決定
 
-Chosen option: "`mono-kit.taka1156.site` の `/cp/` から読み込む", because 今のところほかのサイトもそうなっているため（Taka）。
+採用した選択肢:「`mono-kit.taka1156.site` の `/cp/` から読み込む」。理由: 今のところほかのサイトもそうなっているため（Taka）。
 
-### Consequences
+### 結果
 
-* Good, because ほかのサイトと同じ読み込み方になり、mono-kit の更新がそのまま反映される。
-* Bad, because mono-kit の公開先が止まると、スライドの見た目も影響を受ける。
+* 良い点: ほかのサイトと同じ読み込み方になり、mono-kit の更新がそのまま反映される。
+* 悪い点: mono-kit の公開先が止まると、スライドの見た目も影響を受ける。

@@ -4,27 +4,27 @@ date: 2026-12-28
 decision-makers: Taka
 ---
 
-# Separate page navigation and a range-based progress bar
+# ページ送りと range の進捗バーを別の部品にする
 
-## Context and Problem Statement
+## 背景と問題
 
 スライドを送る方法として、前後ボタンと ← → キーに加えて、YouTube のように操作できる進捗バーが欲しい（Taka）。
 ページ送りと進捗バーをどう作るか。
 
-## Considered Options
+## 検討した選択肢
 
 * ページ送りと進捗バーを別の部品にし、進捗バーは `input type="range"` で作る
 
-## Decision Outcome
+## 決定
 
-Chosen option: "ページ送りと進捗バーを別の部品にし、進捗バーは `input type="range"` で作る", because Taka が進捗バーの実装を range と考えており、ページ送りと進捗 UI を分離できることを前提に埋め込み方を決めたため（[ADR-0001](0001-embed-ai-written-html-content-in-sandboxed-iframe.md)）。
+採用した選択肢:「ページ送りと進捗バーを別の部品にし、進捗バーは `input type="range"` で作る」。理由: Taka が進捗バーの実装を range と考えており、ページ送りと進捗 UI を分離できることを前提に埋め込み方を決めたため（[ADR-0001](0001-embed-ai-written-html-content-in-sandboxed-iframe.md)）。
 
-### Consequences
+### 結果
 
-* Good, because 進捗バーをつまんで、離れたスライドへすぐ移れる。
-* Good, because 進捗バーだけをほかのサイトでも使える部品にできる（[ADR-0006](0006-add-new-components-to-mono-kit.md)）。
-* Neutral, because range にフォーカスがあるときは矢印キーを range 自身が使うので、ページ送りのキー操作と二重に動かないようにする必要がある。
+* 良い点: 進捗バーをつまんで、離れたスライドへすぐ移れる。
+* 良い点: 進捗バーだけをほかのサイトでも使える部品にできる（[ADR-0006](0006-add-new-components-to-mono-kit.md)）。
+* どちらでもない点: range にフォーカスがあるときは矢印キーを range 自身が使うので、ページ送りのキー操作と二重に動かないようにする必要がある。
 
-## More Information
+## 補足
 
 - ページ送りは前後ボタン、← → キー、`#番号` で行う。

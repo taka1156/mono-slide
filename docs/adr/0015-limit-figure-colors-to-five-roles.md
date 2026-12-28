@@ -4,28 +4,28 @@ date: 2026-12-28
 decision-makers: Taka
 ---
 
-# Limit figure colors to five roles
+# 図の色は 5 つの役割に限る
 
-## Context and Problem Statement
+## 背景と問題
 
 最初の Hono のスライドでは、図の色を直書きしていた。
 図の色をどう決めるか。色がばらけすぎるとストレスになる（Taka）。
 
-## Considered Options
+## 検討した選択肢
 
 * 図の色をすべて mono-kit のトークンに置き換える
 * テキストとアクセント以外の図の色は自由にするが、説明の色を 5 つの役割に限る
 
-## Decision Outcome
+## 決定
 
-Chosen option: "テキストとアクセント以外の図の色は自由にするが、説明の色を 5 つの役割に限る", because Taka が図の色は自由にしてよいとしたうえで、ばらけすぎないよう説明の色を決めておきたいとしたため。
+採用した選択肢:「テキストとアクセント以外の図の色は自由にするが、説明の色を 5 つの役割に限る」。理由: Taka が図の色は自由にしてよいとしたうえで、ばらけすぎないよう説明の色を決めておきたいとしたため。
 
-### Consequences
+### 結果
 
-* Good, because 図を描く人（AI）が使える色が決まり、デッキどうしで色の意味がそろう。
-* Bad, because 決まりを書くだけでは守られたか分からないので、検品が要る（[ADR-0016](0016-validate-decks-at-build-and-pre-push.md)）。
+* 良い点: 図を描く人（AI）が使える色が決まり、デッキどうしで色の意味がそろう。
+* 悪い点: 決まりを書くだけでは守られたか分からないので、検品が要る（[ADR-0016](0016-validate-decks-at-build-and-pre-push.md)）。
 
-## More Information
+## 補足
 
 5 つの役割は、Hono のスライドで実際に使った色から決めた。図ごとに色を増やすことは原則しない。
 

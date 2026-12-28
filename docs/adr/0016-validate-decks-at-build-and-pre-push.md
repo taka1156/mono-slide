@@ -4,34 +4,34 @@ date: 2026-12-28
 decision-makers: Taka
 ---
 
-# Validate decks at build time and in a required pre-push hook
+# 検品をビルドと必須の pre-push フックで行う
 
-## Context and Problem Statement
+## 背景と問題
 
 中身の決まりをスキルに書くだけでは定性的なので、バリデーションを組みたい（Taka）。
 検品をいつ、どこで必須にするか。
 
-## Decision Drivers
+## 決定の要因
 
 * 決まりを守っていない中身を公開しないこと
 * ローカルで push する前に気づけること
 
-## Considered Options
+## 検討した選択肢
 
 * ビルドで失敗させ、ローカルでは Vite+ の staged に入れてコミット時に止める
 * ビルドで失敗させ、ローカルでは `.githooks/pre-push` を置いて push 時に止める（`prepare` で git の hooksPath を向ける）
 
-## Decision Outcome
+## 決定
 
-Chosen option: "ビルドで失敗させ、ローカルでは `.githooks/pre-push` で push 時に止める", because Taka がビルドでも失敗させたうえで、push 前の検品も必須にしたいとし、止めるのは push 時（pre-push）を選んだため。
+採用した選択肢:「ビルドで失敗させ、ローカルでは `.githooks/pre-push` で push 時に止める」。理由: Taka がビルドでも失敗させたうえで、push 前の検品も必須にしたいとし、止めるのは push 時（pre-push）を選んだため。
 
-### Consequences
+### 結果
 
-* Good, because 依存を増やさずにローカルで止められる。
-* Good, because ビルドでも止まるので、フックを外されても公開されない。
-* Bad, because どちらのフックも人間が `--no-verify` で外せるので、最後に止めるのはビルドになる。
+* 良い点: 依存を増やさずにローカルで止められる。
+* 良い点: ビルドでも止まるので、フックを外されても公開されない。
+* 悪い点: どちらのフックも人間が `--no-verify` で外せるので、最後に止めるのはビルドになる。
 
-## More Information
+## 補足
 
 - 検品する内容：deck.json の形（必須項目、ID の形、タグ）、色の直書きがないこと（使えるのは 5 役割とテキスト・アクセントだけ）、構造（`section class="slide"` の並び、`script` がないこと、許可した要素だけ）、SVG の文字の最小サイズ。
 - 1 枚が舞台に収まっているかは実際に描画しないと分からないので、ブラウザでの確認になり、後回しにする。

@@ -9,8 +9,9 @@ mono-slide の決定記録（ADR）を置く場所。書き方と運用は [MADR
 - 何かを作るたび・決めるたびに、ADR を 1 決定 1 ファイルで追加する。
 - 新しい ADR は、下のテンプレートのどれかを `NNNN-title-with-dashes.md` という名前でコピーして書く。
   - `NNNN` は 0000 から続く連番。
-  - タイトルは英語の小文字とダッシュで書く（MADR の決まり）。
-  - 本文は日本語で書く。見出しはテンプレートのまま英語にする。
+  - ファイル名のタイトル部分は英語の小文字とダッシュで書く（MADR の決まり）。
+  - タイトル、見出し、決まった言い回し、本文は日本語で書く。見出しと決まった言い回しは [spec-adr スキル](../../.claude/skills/spec-adr/SKILL.md) の対応表の訳に固定する（構成と順番は MADR 4.0.0 のまま）。
+  - front matter のキーと `status` の値、ファイル名は英語のままにする。
 - 先頭の front matter には `status`、`date`、`decision-makers` を書く。
   - `status` は `proposed`、`rejected`、`accepted`、`deprecated`、`superseded by ADR-NNNN` のどれか。
   - 決定を変えるときは古い ADR を消さず、新しい ADR を追加して、古い方の `status` を `superseded by ADR-NNNN` にする。
@@ -34,13 +35,13 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | --- | --- |
 | [0000](0000-use-markdown-architectural-decision-records.md) | 決定の記録に MADR 4.0.0 を使う |
 | [0001](0001-embed-ai-written-html-content-in-sandboxed-iframe.md) | AI が書いた HTML の中身を sandbox 付き iframe に埋め込む |
-| [0002](0002-limit-interaction-to-page-navigation.md) | スライドの操作はページ送りだけにし、比較は横に並べる |
-| [0003](0003-scale-fixed-size-stage-without-scrolling.md) | 決まった大きさの舞台を縮小表示し、スクロールを出さない |
+| [0002](0002-limit-interaction-to-page-navigation.md) | スライドの操作はページ送りだけにし、比較は同じスライドに横に並べる |
+| [0003](0003-scale-fixed-size-stage-without-scrolling.md) | 決まった大きさの舞台を画面に合わせて縮小し、スクロールを出さない |
 | [0004](0004-separate-page-navigation-and-range-progress-bar.md) | ページ送りと range の進捗バーを別の部品にする |
 | [0005](0005-load-mono-kit-from-cp.md) | mono-kit は /cp/ から読み込む |
 | [0006](0006-add-new-components-to-mono-kit.md) | 新しく要る部品は mono-kit に足す |
 | [0007](0007-use-hono-vite-plus-and-pnpm.md) | Hono、hono/jsx/dom、Vite+、pnpm を使う |
-| [0008](0008-build-static-pages-with-hono-ssg.md) | Hono の SSG で静的に出す |
+| [0008](0008-build-static-pages-with-hono-ssg.md) | Hono の SSG で静的なページを出す |
 | [0009](0009-generate-ogp-images-at-build-with-satori-and-resvg.md) | OGP 画像はビルド時に satori と resvg で作る |
 | [0010](0010-keep-deck-metadata-in-deck-json.md) | デッキの情報は deck.json に分ける |
 | [0011](0011-use-nanoid-like-deck-ids-in-urls.md) | デッキの ID は自前の nanoid 相当にして URL に使う |
@@ -48,8 +49,9 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0013](0013-add-new-script-to-create-decks.md) | 新しいデッキは pnpm new で作る |
 | [0014](0014-set-site-url-in-one-place.md) | 公開 URL は slide.taka1156.site にし、設定 1 か所に書く |
 | [0015](0015-limit-figure-colors-to-five-roles.md) | 図の色は 5 つの役割に限る |
-| [0016](0016-validate-decks-at-build-and-pre-push.md) | 検品をビルドと pre-push の両方で必須にする |
+| [0016](0016-validate-decks-at-build-and-pre-push.md) | 検品をビルドと必須の pre-push フックで行う |
 | [0017](0017-document-deck-rules-in-a-skill.md) | 中身の決まりをスキルに書く |
 | [0018](0018-make-spec-the-source-of-truth-and-document-it-in-a-skill.md) | spec を正本にし、spec と ADR の決まりをスキルに書く |
 | [0019](0019-share-agent-instructions-in-agents-md.md) | エージェントへの共通の指示を AGENTS.md に書く |
-| [0020](0020-write-only-skills-in-english.md) | 英語で書くのはスキルだけにする |
+| [0020](0020-write-only-skills-in-english.md) | 英語で書くのはスキルだけにする（ADR-0021 で置き換え） |
+| [0021](0021-write-adr-headings-and-fixed-phrases-in-japanese.md) | ADR の見出しと決まった言い回しも日本語にする |

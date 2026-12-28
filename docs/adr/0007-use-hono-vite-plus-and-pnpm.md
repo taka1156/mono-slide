@@ -4,25 +4,25 @@ date: 2026-12-28
 decision-makers: Taka
 ---
 
-# Use Hono, hono/jsx/dom, Vite+ and pnpm
+# Hono、hono/jsx/dom、Vite+、pnpm を使う
 
-## Context and Problem Statement
+## 背景と問題
 
 mono-slide を何で作るか。
 
-## Considered Options
+## 検討した選択肢
 
 * Hono、hono/jsx/dom、Vite+、pnpm
 
-## Decision Outcome
+## 決定
 
-Chosen option: "Hono、hono/jsx/dom、Vite+、pnpm", because Taka がこの組み合わせを指定したため。
+採用した選択肢:「Hono、hono/jsx/dom、Vite+、pnpm」。理由: Taka がこの組み合わせを指定したため。
 
-### Consequences
+### 結果
 
-* Good, because Taka のほかのリポジトリと同じ道具で、Vite+ の設定（scripts など）をそろえられる。
+* 良い点: Taka のほかのリポジトリと同じ道具で、Vite+ の設定（scripts など）をそろえられる。
 
-## More Information
+## 補足
 
 - ブランチは master。
 - package.json の scripts は Taka の標準の組み合わせ（`check: vp check`、`fix: vp check --fix`、`test: vp test run`、`dev: vp dev`、`build: vp build`、`preview: vp preview`）に、`new` を足す（[ADR-0013](0013-add-new-script-to-create-decks.md)）。

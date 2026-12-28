@@ -4,23 +4,23 @@ date: 2026-12-28
 decision-makers: Taka
 ---
 
-# Add a new script to create decks
+# 新しいデッキは pnpm new で作る
 
-## Context and Problem Statement
+## 背景と問題
 
 ID は手で書くとぶれるので、ID を発行して `decks/<ID>/` に deck.json のひな形と空の中身 HTML を作る小さなスクリプトを置く。
 そのスクリプトをどう実行する形にするか。
 
-## Considered Options
+## 検討した選択肢
 
 * package.json の scripts には足さず、`scripts/` のファイルを直接実行する
 * package.json の scripts に `new` として足す
 
-## Decision Outcome
+## 決定
 
-Chosen option: "package.json の scripts に `new` として足す", because 人間も触る可能性があるため（Taka）。
+採用した選択肢:「package.json の scripts に `new` として足す」。理由: 人間も触る可能性があるため（Taka）。
 
-### Consequences
+### 結果
 
-* Good, because 人間も AI も `pnpm new` で同じようにデッキを作れる。
-* Neutral, because Taka の標準の scripts の組み合わせに 1 つ増える。
+* 良い点: 人間も AI も `pnpm new` で同じようにデッキを作れる。
+* どちらでもない点: Taka の標準の scripts の組み合わせに 1 つ増える。

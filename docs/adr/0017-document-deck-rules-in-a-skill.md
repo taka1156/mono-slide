@@ -4,22 +4,22 @@ date: 2026-12-28
 decision-makers: Taka
 ---
 
-# Document deck rules in a skill
+# 中身の決まりをスキルに書く
 
-## Context and Problem Statement
+## 背景と問題
 
 中身を AI に書かせるとき、毎回同じ形で出てくるようにしたい。
 決まりをどこに書くか。
 
-## Considered Options
+## 検討した選択肢
 
 * スキルに、仕様、OGP、中身のフォーマット、色の決まりを書く
 
-## Decision Outcome
+## 決定
 
-Chosen option: "スキルに、仕様、OGP、中身のフォーマット、色の決まりを書く", because Taka がスキルには仕様や OGP、フォーマットを書くとしたため。
+採用した選択肢:「スキルに、仕様、OGP、中身のフォーマット、色の決まりを書く」。理由: Taka がスキルには仕様や OGP、フォーマットを書くとしたため。
 
-### Consequences
+### 結果
 
-* Good, because AI に中身を頼むたびに同じ決まりを渡せる。
-* Bad, because スキルは定性的なので、守られたかは検品で確かめる（[ADR-0016](0016-validate-decks-at-build-and-pre-push.md)）。
+* 良い点: AI に中身を頼むたびに同じ決まりを渡せる。
+* 悪い点: スキルは定性的なので、守られたかは検品で確かめる（[ADR-0016](0016-validate-decks-at-build-and-pre-push.md)）。

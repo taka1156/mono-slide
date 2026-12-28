@@ -4,27 +4,27 @@ date: 2026-12-28
 decision-makers: Taka
 ---
 
-# Share agent instructions in AGENTS.md
+# エージェントへの共通の指示を AGENTS.md に書く
 
-## Context and Problem Statement
+## 背景と問題
 
 Claude Code と GitHub Copilot に、応答の仕方、作業前の確認、変更の提案の仕方、確認を求める場面、スキルなどの書き方を同じように守らせたい。
 その指示をどこに置くか。
 
-## Considered Options
+## 検討した選択肢
 
 * 共通の指示を `AGENTS.md` に書き、`CLAUDE.md` は `@AGENTS.md` で読み込むだけにする
 
-## Decision Outcome
+## 決定
 
-Chosen option: "共通の指示を `AGENTS.md` に書き、`CLAUDE.md` は `@AGENTS.md` で読み込むだけにする", because Taka がこの内容を、ほかのプロジェクトに依存した内容がないか確かめたうえで追加するよう求めたため。
+採用した選択肢:「共通の指示を `AGENTS.md` に書き、`CLAUDE.md` は `@AGENTS.md` で読み込むだけにする」。理由: Taka がこの内容を、ほかのプロジェクトに依存した内容がないか確かめたうえで追加するよう求めたため。
 
-### Consequences
+### 結果
 
-* Good, because Claude Code と GitHub Copilot が同じ指示を読む。
-* Good, because 指示が 1 か所にまとまり、`CLAUDE.md` との重複がない。
-* Neutral, because `AGENTS.md`、スキル（`.claude/skills/`）、エージェント（`.claude/agents/`）は英語で書く。
+* 良い点: Claude Code と GitHub Copilot が同じ指示を読む。
+* 良い点: 指示が 1 か所にまとまり、`CLAUDE.md` との重複がない。
+* どちらでもない点: `AGENTS.md`、スキル（`.claude/skills/`）、エージェント（`.claude/agents/`）は英語で書く。
 
-## More Information
+## 補足
 
 - 追加する前に、ほかのプロジェクトの名前や URL など、このリポジトリ以外に依存した内容がないことを確かめた。

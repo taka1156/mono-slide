@@ -4,23 +4,23 @@ date: 2026-12-28
 decision-makers: Taka
 ---
 
-# Set the site URL to slide.taka1156.site in one place
+# 公開 URL は slide.taka1156.site にし、設定 1 か所に書く
 
-## Context and Problem Statement
+## 背景と問題
 
 OGP の画像は絶対 URL が要るので、ビルド時にサイトの URL を入れる必要がある。
 公開 URL を何にするか。
 
-## Considered Options
+## 検討した選択肢
 
 * 今の `https://slide.tomo05061.workers.dev/`
 * 独自ドメインの slide ドメイン（`https://slide.taka1156.site/`）
 
-## Decision Outcome
+## 決定
 
-Chosen option: "`https://slide.taka1156.site/`", because Taka が slide ドメインを使うと決めたため。
+採用した選択肢:「`https://slide.taka1156.site/`」。理由: Taka が slide ドメインを使うと決めたため。
 
-### Consequences
+### 結果
 
-* Good, because 設定 1 か所に書けば、og:url・og:image などの絶対 URL がそこから作られる。
-* Neutral, because ドメインの設定は Taka の作業になる。
+* 良い点: 設定 1 か所に書けば、og:url・og:image などの絶対 URL がそこから作られる。
+* どちらでもない点: ドメインの設定は Taka の作業になる。
