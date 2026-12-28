@@ -1,5 +1,5 @@
 ---
-status: "proposed"
+status: "accepted"
 date: 2026-12-28
 decision-makers: Taka
 ---
@@ -17,7 +17,7 @@ decision-makers: Taka
 
 ## 決定
 
-採用した選択肢:「タグを mk-tag の中のリンク（`/?tag=<タグ>`）にし、選んだタグは `aria-current` で示す」。理由: 実装で必要になり Claude が提案した。mk-tag がリンクを入れる使い方を持っていて、見た目とキーボード操作がそのまま使えるため。Taka の確認待ち。
+採用した選択肢:「タグを mk-tag の中のリンク（`/?tag=<タグ>`）にし、選んだタグは `aria-current` で示す」。理由: 実装で必要になり Claude が提案し、Taka が「採用する」としたため。mk-tag がリンクを入れる使い方を持っていて、見た目とキーボード操作がそのまま使えるため。
 
 ### 結果
 

@@ -148,9 +148,7 @@ Taka の標準の組み合わせに `new` を足す。
 - 最初のデッキとして、2026-12-28 の Hono の強みのスライドを移し、図の色は 5 つの役割に当てはめる。（[ADR-0023](adr/0023-move-the-hono-slides-in-as-the-first-deck.md)）
 - mono-kit の部品から作り始め、mono-slide を並行して進める。部品がデプロイされるまでは、mono-slide に仮の部品を置く。（[ADR-0024](adr/0024-build-mono-kit-components-first-and-mono-slide-in-parallel.md)）
 
-## 確認待ちの提案
-
-実装で必要になり Claude が提案したもの。Taka が決めるまで `proposed` のままにする。
+## 実装で決めたこと
 
 - slides.html の見た目は frame.css の共通のクラスで付け、図の役割はクラス名の末尾で表す。（[ADR-0035](adr/0035-style-slides-with-shared-classes-in-frame-css.md)）
 - 一覧のタグの絞り込みは `/?tag=<タグ>` のリンクで行う。（[ADR-0036](adr/0036-filter-the-list-by-tag-with-query-links.md)）

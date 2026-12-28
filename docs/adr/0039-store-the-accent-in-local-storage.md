@@ -1,5 +1,5 @@
 ---
-status: "proposed"
+status: "accepted"
 date: 2026-12-28
 decision-makers: Taka
 ---
@@ -17,7 +17,7 @@ decision-makers: Taka
 
 ## 決定
 
-採用した選択肢:「localStorage の `mono-slide:accent` に覚え、すべてのページと iframe の中に入れる」。理由: 実装で必要になり Claude が提案した。サイトは静的で、サーバーに覚える場所がないため。Taka の確認待ち。
+採用した選択肢:「localStorage の `mono-slide:accent` に覚え、すべてのページと iframe の中に入れる」。理由: 実装で必要になり Claude が提案し、Taka が「採用する」としたため。サイトは静的で、サーバーに覚える場所がないため。
 
 ### 結果
 
