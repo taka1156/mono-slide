@@ -16,9 +16,11 @@ declare module "hono/jsx" {
         label?: string;
         disabled?: boolean;
         variant?: string;
+        size?: string;
         expanded?: string;
       };
-      "mk-app-bar": Base;
+      "mk-dropdown": Base;
+      "mk-menu-item": Base & { value?: string };
       "mk-seek": Base & {
         value?: string;
         min?: string;

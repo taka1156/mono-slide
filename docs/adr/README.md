@@ -45,7 +45,7 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0009](0009-generate-ogp-images-at-build-with-satori-and-resvg.md) | OGP 画像はビルド時に satori と resvg で作る |
 | [0010](0010-keep-deck-metadata-in-deck-json.md) | デッキの情報は deck.json に分ける |
 | [0011](0011-use-nanoid-like-deck-ids-in-urls.md) | デッキの ID は自前の nanoid 相当にして URL に使う |
-| [0012](0012-provide-list-settings-and-deck-pages.md) | 一覧・設定・デッキの 3 種類のページを置く |
+| [0012](0012-provide-list-settings-and-deck-pages.md) | 一覧・設定・デッキの 3 種類のページを置く（ADR-0050 で置き換え） |
 | [0013](0013-add-new-script-to-create-decks.md) | 新しいデッキは pnpm new で作る |
 | [0014](0014-set-site-url-in-one-place.md) | 公開 URL は slide.taka1156.site にし、設定 1 か所に書く |
 | [0015](0015-limit-figure-colors-to-five-roles.md) | 図の色は 5 つの役割に限る |
@@ -80,6 +80,8 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0044](0044-use-one-16x9-stage-in-portrait-too.md) | 舞台を 1280×720 の 1 種類にし、縦長の画面でも小さく出す |
 | [0045](0045-suggest-rotating-on-narrow-portrait-screens.md) | 幅 600px 以下の縦向きの画面では、横にするよう案内を出す（ADR-0046 で置き換え） |
 | [0046](0046-show-the-rotate-hint-as-a-toast.md) | 横にするよう案内は mk-toast で数秒出し、×でも消せるようにする |
-| [0047](0047-add-a-hideable-header-to-the-deck-page.md) | デッキのページに、ボタンで隠せるヘッダーを置く |
+| [0047](0047-add-a-hideable-header-to-the-deck-page.md) | デッキのページに、ボタンで隠せるヘッダーを置く（ADR-0050 で置き換え） |
 | [0048](0048-add-the-safe-area-to-the-bottom-bar-height.md) | 下の帯の高さに、画面下の余白を足す |
 | [0049](0049-recompute-the-stage-scale-with-resizeobserver.md) | 舞台の倍率は、表示領域を ResizeObserver で見張って計算し直す |
+| [0050](0050-share-one-header-and-drop-the-settings-page.md) | 一覧とデッキで共通のヘッダーを使い、設定ページをなくす |
+| [0051](0051-switch-the-display-mode-auto-dark-light.md) | 表示モードを自動・ダーク・ライトから選べるようにし、既定は自動にする |

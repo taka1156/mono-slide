@@ -23,12 +23,11 @@ AI に書かせた HTML（SVG の図を含む）のスライドを、共通の�
 
 ## ページと URL
 
-（[ADR-0011](adr/0011-use-nanoid-like-deck-ids-in-urls.md)、[ADR-0012](adr/0012-provide-list-settings-and-deck-pages.md)）
+（[ADR-0011](adr/0011-use-nanoid-like-deck-ids-in-urls.md)、[ADR-0050](adr/0050-share-one-header-and-drop-the-settings-page.md)）
 
 | ページ | URL | 内容 |
 | --- | --- | --- |
 | 一覧 | `/` | デッキの一覧。deck.json のタグで絞り込める |
-| 設定 | `/settings` | アクセントカラーの切り替え |
 | デッキ | `/<ID>/#<番号>` | 1 つのデッキ。何枚目かは `#番号` で表す |
 
 - 公開 URL は `https://slide.taka1156.site/`。設定 1 か所に書き、og:url・og:image などの絶対 URL はそこから作る。（[ADR-0014](adr/0014-set-site-url-in-one-place.md)）
@@ -117,7 +116,7 @@ decks/
 - Hono、hono/jsx/dom、Vite+、pnpm を使う。ブランチは master。
 - リポジトリは vite-plus-template や mono-kit と同じモノレポにし、アプリは `apps/` に置く。ルートの `dev` と `build` はアプリに任せる。（[ADR-0030](adr/0030-use-a-monorepo-like-vite-plus-template.md)）
 - サイトは `apps/frontend`、デッキはルートの `decks/`、`new` と検品のスクリプトは `tools/` に置く。ルートの `new` は `tools/` のスクリプトを呼び、`build` は `apps/frontend` に任せる。（[ADR-0031](adr/0031-place-the-site-in-apps-frontend-decks-at-root-and-scripts-in-tools.md)）
-- 一覧・設定・デッキのページは Hono の SSG（hono/ssg）でビルド時に HTML にし、ページ送りや設定の切り替えだけ hono/jsx/dom で動かす。Workers の静的アセットとして配る。
+- 一覧とデッキのページは Hono の SSG（hono/ssg）でビルド時に HTML にし、ページ送りやヘッダーの切り替えだけ hono/jsx/dom で動かす。Workers の静的アセットとして配る。
 - Worker の名前は `slide` にする（`apps/frontend/wrangler.jsonc` の `name`）。Workers Builds はルートディレクトリを `apps/frontend`、ビルドを `pnpm exec vp build`、デプロイを `wrangler deploy` にする。（[ADR-0041](adr/0041-name-the-worker-slide.md)）
 - SSG は Hono 公式の Vite プラグイン（`@hono/vite-ssg`、`@hono/vite-dev-server`）で `vp build` と `vp dev` につなぐ。（[ADR-0029](adr/0029-connect-hono-ssg-with-official-vite-plugins.md)）
 - ベースの部品は mono-kit を使い、`mono-kit.taka1156.site` の `/cp/` から読み込む。
@@ -158,7 +157,8 @@ Taka の標準の組み合わせに `new` を足す。
 - デッキの deck.json と slides.html も `vp fmt` で整える。（[ADR-0037](adr/0037-format-deck-files-with-vp-fmt.md)）
 - OGP 画像は暗い背景にサイト名、タイトル、説明、タグを載せたカードにする。（[ADR-0038](adr/0038-design-the-ogp-card.md)）
 - アクセントカラーは localStorage の `mono-slide:accent` に覚え、枠と iframe の中の両方に入れる。選んでいないときは cyan にし、SSG の html にも最初から `data-accent="cyan"` を付ける。（[ADR-0042](adr/0042-default-the-accent-to-cyan.md)）
-- 一覧と設定のページは互いにリンクする。デッキのページには mono-kit の mk-app-bar のヘッダーを置き、サイト名と「一覧」「設定」へのリンクを出す。ヘッダーは下の帯の右端のボタンで隠したり出したりでき、隠した状態は覚えずに毎回出した状態で開く。（[ADR-0047](adr/0047-add-a-hideable-header-to-the-deck-page.md)）
+- 一覧とデッキのページで、mono-kit のカタログと同じ見た目の共通のヘッダー（左端のメニューボタンはなし）を使う。左にロゴ「MonoSlide」（一覧へのリンク）、右にアクセントの選択（mk-accent-picker）と表示モードの選択（mk-dropdown）を置く。設定ページはない。デッキのページでは、ヘッダーを下の帯の右端の ☰ で隠したり出したりでき、隠した状態は覚えずに毎回出した状態で開く。（[ADR-0050](adr/0050-share-one-header-and-drop-the-settings-page.md)）
+- 表示モードは自動・ダーク・ライトから選べ、既定は自動。選んだモードは localStorage の `mono-slide:theme` に覚え、枠と iframe の中の両方の `data-theme` に入れる。（[ADR-0051](adr/0051-switch-the-display-mode-auto-dark-light.md)）
 
 ## 未決のこと
 

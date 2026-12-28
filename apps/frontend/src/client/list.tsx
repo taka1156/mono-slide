@@ -1,5 +1,6 @@
 import { render } from "hono/jsx/dom";
 import type { DeckSummary } from "./data.ts";
+import { Header, setupHeader } from "./header.tsx";
 
 const tagHref = (tag: string, selected: string | undefined): string =>
   tag === selected ? "/" : `/?tag=${encodeURIComponent(tag)}`;
@@ -18,10 +19,6 @@ const List = ({
     : decks;
   return (
     <main class="list">
-      <header class="list-head">
-        <h1>mono-slide</h1>
-        <mk-link href="/settings">設定</mk-link>
-      </header>
       {tags.length > 0 ? (
         <nav class="tags" aria-label="タグで絞り込む">
           {tags.map((tag) => (
@@ -61,5 +58,12 @@ export const mountList = (
   const tags = [...new Set(decks.flatMap((deck) => deck.tags))].sort();
   const wanted = new URLSearchParams(location.search).get("tag") ?? undefined;
   const selected = wanted && tags.includes(wanted) ? wanted : undefined;
-  render(<List decks={decks} tags={tags} selected={selected} />, root);
+  render(
+    <>
+      <Header />
+      <List decks={decks} tags={tags} selected={selected} />
+    </>,
+    root,
+  );
+  setupHeader(root, () => [document]);
 };

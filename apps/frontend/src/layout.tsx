@@ -19,7 +19,7 @@ export const Layout = ({
   title: string;
   description: string;
   og: Og;
-  page: "list" | "settings" | "deck";
+  page: "list" | "deck";
   data: unknown;
   children?: Child;
 }) => (

@@ -12,22 +12,57 @@ body[data-page="deck"] {
   overflow: hidden;
 }
 
-.deck-head {
-  position: fixed;
+.bar {
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px var(--space-5);
+  align-items: center;
+  padding: 10px var(--space-5);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
 }
 
-.deck-head[hidden] {
+.bar[hidden] {
   display: none;
 }
 
-.deck-head a[slot="brand"] {
+.bar h1 {
+  margin: 0;
+  font: 700 1.05rem var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.bar h1 a {
   color: inherit;
-  font-weight: 700;
   text-decoration: none;
+}
+
+.tools {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.tools mk-accent-picker {
+  margin-left: auto;
+}
+
+@media (max-width: 760px) {
+  .bar {
+    column-gap: var(--space-3);
+  }
+}
+
+body[data-page="deck"] .bar {
+  position: fixed;
+  left: 0;
+  right: 0;
 }
 
 .viewport {
@@ -82,26 +117,13 @@ body[data-page="deck"] {
   font-variant-numeric: tabular-nums;
 }
 
-.list,
-.settings {
+.list {
   max-width: min(100%, 1080px);
   margin: 0 auto;
   padding: var(--space-6) var(--space-5);
   display: grid;
   gap: var(--space-5);
   box-sizing: border-box;
-}
-
-.list-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.list-head h1 {
-  margin: 0;
-  font-size: var(--text-lg);
 }
 
 .tags {

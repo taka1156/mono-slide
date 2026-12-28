@@ -1,6 +1,8 @@
 import { render } from "hono/jsx/dom";
 import { applyAccent, loadAccent } from "./accent.ts";
 import type { DeckData } from "./data.ts";
+import { Header, setupHeader } from "./header.tsx";
+import { applyTheme, loadTheme } from "./theme.ts";
 
 const size = { width: 1280, height: 720 };
 const framePadding = 16;
@@ -21,17 +23,7 @@ const showRotateHint = (region: HTMLElement): void => {
 
 const Viewer = ({ deck }: { deck: DeckData }) => (
   <>
-    <mk-app-bar id="head" class="deck-head">
-      <a slot="brand" href="/">
-        mono-slide
-      </a>
-      <mk-link slot="actions" href="/">
-        一覧
-      </mk-link>
-      <mk-link slot="actions" href="/settings">
-        設定
-      </mk-link>
-    </mk-app-bar>
+    <Header />
     <div class="viewport">
       <div class="stage">
         <iframe
@@ -111,8 +103,6 @@ export const mountDeck = (root: HTMLElement, deck: DeckData): void => {
   ) {
     return;
   }
-  const accent = loadAccent();
-  applyAccent(document, accent);
   let slides: Array<Element> = [];
   let index = 0;
 
@@ -157,12 +147,16 @@ export const mountDeck = (root: HTMLElement, deck: DeckData): void => {
     if (!doc) {
       return;
     }
-    applyAccent(doc, accent);
+    applyAccent(doc, loadAccent());
+    applyTheme(doc, loadTheme());
     slides = [...doc.querySelectorAll("section.slide")];
     doc.addEventListener("keydown", onKey);
     show(fromHash());
   };
 
+  setupHeader(root, () =>
+    frame.contentDocument ? [document, frame.contentDocument] : [document],
+  );
   toggleHead.addEventListener("click", () => {
     head.hidden = !head.hidden;
     toggleHead.setAttribute("expanded", String(!head.hidden));

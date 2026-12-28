@@ -31,24 +31,6 @@ app.get("/", (c) =>
   ),
 );
 
-app.get("/settings", (c) =>
-  c.html(
-    <Layout
-      title={`設定 | ${siteName}`}
-      description="アクセントカラーの設定"
-      og={{
-        title: `設定 | ${siteName}`,
-        description: "アクセントカラーの設定",
-        url: absolute("/settings"),
-      }}
-      page="settings"
-      data={null}
-    >
-      <div id="app" />
-    </Layout>,
-  ),
-);
-
 const deckParams = ssgParams(() => decks.map(({ id }) => ({ id })));
 
 app.get("/:id/", deckParams, (c) => {
