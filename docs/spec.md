@@ -157,7 +157,7 @@ Taka の標準の組み合わせに `new` を足す。
 - デッキの deck.json と slides.html も `vp fmt` で整える。（[ADR-0037](adr/0037-format-deck-files-with-vp-fmt.md)）
 - OGP 画像は暗い背景にサイト名、タイトル、説明、タグを載せたカードにする。（[ADR-0038](adr/0038-design-the-ogp-card.md)）
 - アクセントカラーは localStorage の `mono-slide:accent` に覚え、枠と iframe の中の両方に入れる。選んでいないときは cyan にし、SSG の html にも最初から `data-accent="cyan"` を付ける。（[ADR-0042](adr/0042-default-the-accent-to-cyan.md)）
-- 一覧とデッキのページで、mono-kit のカタログと同じ見た目の共通のヘッダー（左端のメニューボタンはなし）を使う。左にロゴ「MonoSlide」（一覧へのリンク）、右にアクセントの選択（mk-accent-picker）と表示モードの選択（mk-dropdown）を置く。設定ページはない。デッキのページでは、ヘッダーを下の帯の右端の ☰ で隠したり出したりでき、隠した状態は覚えずに毎回出した状態で開く。（[ADR-0050](adr/0050-share-one-header-and-drop-the-settings-page.md)）
+- 一覧とデッキのページで、mono-kit のカタログと同じ見た目の共通のヘッダー（左端のメニューボタンはなし）を使う。左寄せはロゴ「MonoSlide」（一覧へのリンク）だけで、アクセントの選択（mk-accent-picker）と表示モードの選択（mk-dropdown）はまとめて右寄せにし、1 行に並べる。設定ページはない。デッキのページでは、ヘッダーを下の帯の右端の ☰ で隠したり出したりでき、隠した状態は覚えずに毎回出した状態で開く。（[ADR-0050](adr/0050-share-one-header-and-drop-the-settings-page.md)）
 - 表示モードは自動・ダーク・ライトから選べ、既定は自動。選んだモードは localStorage の `mono-slide:theme` に覚え、枠と iframe の中の両方の `data-theme` に入れる。（[ADR-0051](adr/0051-switch-the-display-mode-auto-dark-light.md)）
 
 ## 未決のこと
