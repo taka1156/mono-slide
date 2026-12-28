@@ -51,3 +51,4 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0016](0016-validate-decks-at-build-and-pre-push.md) | 検品をビルドと pre-push の両方で必須にする |
 | [0017](0017-document-deck-rules-in-a-skill.md) | 中身の決まりをスキルに書く |
 | [0018](0018-make-spec-the-source-of-truth-and-document-it-in-a-skill.md) | spec を正本にし、spec と ADR の決まりをスキルに書く |
+| [0019](0019-share-agent-instructions-in-agents-md.md) | エージェントへの共通の指示を AGENTS.md に書く |

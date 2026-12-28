@@ -9,6 +9,7 @@ AI に書かせた HTML（SVG の図を含む）のスライドを、共通の�
 - 何かを作るたび・決めるたびに、その決定を `docs/adr/` に ADR として 1 決定 1 ファイルで追加する。
 - ADR は [MADR 4.0.0](https://adr.github.io/madr/) を厳守する。詳しくは [docs/adr/README.md](adr/README.md)。
 - この決まりは英語のスキル `.claude/skills/spec-adr/SKILL.md` に書いてある。
+- Claude Code と GitHub Copilot への共通の指示は `AGENTS.md` に書き、`CLAUDE.md` はそれを読み込むだけにする。（[ADR-0019](adr/0019-share-agent-instructions-in-agents-md.md)）
 - 仕様が変わったら、ADR を追加したうえでこのファイルも直す。
 
 ## 全体の形
