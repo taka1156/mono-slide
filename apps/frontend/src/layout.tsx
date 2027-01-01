@@ -53,6 +53,8 @@ export const Layout = ({
         )}
         <meta name="twitter:title" content={og.title} />
         <meta name="twitter:description" content={og.description} />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="stylesheet" href="/tokens.css" />
         <link rel="stylesheet" href="/shell.css" />
         <script type="module" src={clientScript} />
