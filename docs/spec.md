@@ -111,7 +111,7 @@ decks/
 
 ## 技術
 
-（[ADR-0005](adr/0005-load-mono-kit-from-cp.md)、[ADR-0006](adr/0006-add-new-components-to-mono-kit.md)、[ADR-0007](adr/0007-use-hono-vite-plus-and-pnpm.md)、[ADR-0008](adr/0008-build-static-pages-with-hono-ssg.md)）
+（[ADR-0006](adr/0006-add-new-components-to-mono-kit.md)、[ADR-0007](adr/0007-use-hono-vite-plus-and-pnpm.md)、[ADR-0008](adr/0008-build-static-pages-with-hono-ssg.md)）
 
 - Hono、hono/jsx/dom、Vite+、pnpm を使う。ブランチは master。
 - リポジトリは vite-plus-template や mono-kit と同じモノレポにし、アプリは `apps/` に置く。ルートの `dev` と `build` はアプリに任せる。（[ADR-0030](adr/0030-use-a-monorepo-like-vite-plus-template.md)）
@@ -119,11 +119,13 @@ decks/
 - 一覧とデッキのページは Hono の SSG（hono/ssg）でビルド時に HTML にし、ページ送りやヘッダーの切り替えだけ hono/jsx/dom で動かす。Workers の静的アセットとして配る。
 - Worker の名前は `slide` にする（`apps/frontend/wrangler.jsonc` の `name`）。Workers Builds はルートディレクトリを `apps/frontend`、ビルドを `pnpm exec vp build`、デプロイを `wrangler deploy` にする。（[ADR-0041](adr/0041-name-the-worker-slide.md)）
 - SSG は Hono 公式の Vite プラグイン（`@hono/vite-ssg`、`@hono/vite-dev-server`）で `vp build` と `vp dev` につなぐ。（[ADR-0029](adr/0029-connect-hono-ssg-with-official-vite-plugins.md)）
-- ベースの部品は mono-kit を使い、`mono-kit.taka1156.site` の `/cp/` から読み込む。
+- ベースの部品は mono-kit を使い、GitHub Release の v0.5.0 のパッケージを依存に入れて、`mono-kit/hono` の Mk* ラッパーで書く。（[ADR-0053](adr/0053-use-mono-kit-v0-5-0-hono-wrappers.md)）
+- mono-kit の `tokens.css` はパッケージから読み、Hono のルートで `/tokens.css` としてビルド時に書き出す。一覧とデッキのページもスライドの枠もこれを読む。（[ADR-0054](adr/0054-serve-mono-kit-tokens-css-from-the-package.md)）
 - mono-kit にない部品（進捗バーのレンジ、アクセントのスウォッチ）は mono-kit に部品として足す（mono-kit 側はブランチと PR で、マージは Taka）。
 
 - 開発用の依存として、vite-plus-template と同じ `@cloudflare/oxlint-config`、`typescript`、`@types/node` と、`wrangler` を入れる。（[ADR-0025](adr/0025-add-template-dev-dependencies-and-wrangler.md)）
 - lint のルールを外すときは対象のファイルに絞る。hono/jsx のために外すルールは `**/*.tsx` の overrides に書き、全体で外すのはどこにでも当てはまるルールだけにする。設定ファイルにはコメントを書かない。（[ADR-0026](adr/0026-scope-lint-overrides-and-keep-config-files-comment-free.md)）
+- lint に mono-kit の oxlint のプラグイン（`mono-kit/oxlint`）を入れ、`mono-kit/valid-usage` を `error` にする。（[ADR-0055](adr/0055-apply-the-mono-kit-oxlint-plugin.md)）
 
 ### package.json の scripts
 

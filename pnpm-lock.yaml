@@ -204,6 +204,9 @@ catalogs:
     hono:
       specifier: ^5.0.6
       version: 5.0.6
+    mono-kit:
+      specifier: https://github.com/taka1156/mono-kit/releases/download/v0.5.0/mono-kit-0.5.0.tgz
+      version: https://github.com/taka1156/mono-kit/releases/download/v0.5.0/mono-kit-0.5.0.tgz
     parse5:
       specifier: ^8.1.1
       version: 8.1.1
@@ -236,6 +239,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
+      mono-kit:
+        specifier: 'catalog:'
+        version: https://github.com/taka1156/mono-kit/releases/download/v0.5.0/mono-kit-0.5.0.tgz(hono@5.0.6)
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
@@ -266,6 +272,9 @@ importers:
       hono:
         specifier: 'catalog:'
         version: 5.0.6
+      mono-kit:
+        specifier: 'catalog:'
+        version: https://github.com/taka1156/mono-kit/releases/download/v0.5.0/mono-kit-0.5.0.tgz(hono@5.0.6)
       satori:
         specifier: 'catalog:'
         version: 0.67.1
@@ -1772,6 +1781,18 @@ packages:
     resolution: {integrity: sha512-OBwBN9AL4dqmETlpS2zasx+vTeWclWzkblfZk7KTA5j3jeOONz/tRCnZomUyvNg83wL5Zv9Ss6HMJXAgL8R2Yg==}
     engines: {node: '>=16 || 14 >=14.17'}
 
+  mono-kit@https://github.com/taka1156/mono-kit/releases/download/v0.5.0/mono-kit-0.5.0.tgz:
+    resolution: {integrity: sha512-5ZrK23kAh/eenenu2xR4Xy+y9S4+VnNbQU1sUR+snsZ6X9zx7yTMOBEUpkJy+M7+GiCSxppWJcirwN5eJXedsw==, tarball: https://github.com/taka1156/mono-kit/releases/download/v0.5.0/mono-kit-0.5.0.tgz}
+    version: 0.5.0
+    peerDependencies:
+      hono: ^5.0.0
+      react: ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      hono:
+        optional: true
+      react:
+        optional: true
+
   mrmime@2.0.1:
     resolution: {integrity: sha512-Y3wQdFg2Va6etvQ5I82yUhGdsKrcYox6p7FfL1LbK2J4V01F9TGlepTIhnK24t7koZibmg82KGglhA1XK5IsLQ==}
     engines: {node: '>=10'}
@@ -3015,6 +3036,10 @@ snapshots:
   minimatch@9.0.9:
     dependencies:
       brace-expansion: 2.1.8
+
+  mono-kit@https://github.com/taka1156/mono-kit/releases/download/v0.5.0/mono-kit-0.5.0.tgz(hono@5.0.6):
+    optionalDependencies:
+      hono: 5.0.6
 
   mrmime@2.0.1: {}
 

@@ -5,6 +5,7 @@ import { framePage } from "./frame.ts";
 import { Layout } from "./layout.tsx";
 import { ogpImage } from "./ogp.ts";
 import { absolute, siteName } from "./site.ts";
+import { tokens } from "./tokens.ts";
 
 const app = new Hono();
 
@@ -29,6 +30,10 @@ app.get("/", (c) =>
       <div id="app" />
     </Layout>,
   ),
+);
+
+app.get("/tokens.css", (c) =>
+  c.body(tokens, 200, { "Content-Type": "text/css; charset=utf-8" }),
 );
 
 const deckParams = ssgParams(() => decks.map(({ id }) => ({ id })));

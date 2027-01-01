@@ -15,6 +15,7 @@
     "@resvg/resvg-js": "catalog:",
     "@types/node": "catalog:",
     "hono": "catalog:",
+    "mono-kit": "catalog:",
     "satori": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",

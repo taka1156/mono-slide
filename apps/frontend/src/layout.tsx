@@ -1,6 +1,6 @@
 import { raw } from "hono/html";
 import type { Child } from "hono/jsx";
-import { defaultAccent, monoKit, siteName } from "./site.ts";
+import { defaultAccent, siteName } from "./site.ts";
 
 type Og = { title: string; description: string; url: string; image?: string };
 
@@ -53,9 +53,8 @@ export const Layout = ({
         )}
         <meta name="twitter:title" content={og.title} />
         <meta name="twitter:description" content={og.description} />
-        <link rel="stylesheet" href={`${monoKit}tokens.css`} />
+        <link rel="stylesheet" href="/tokens.css" />
         <link rel="stylesheet" href="/shell.css" />
-        <script type="module" src={`${monoKit}components.js`} />
         <script type="module" src={clientScript} />
       </head>
       <body data-page={page}>

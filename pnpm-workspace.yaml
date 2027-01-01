@@ -16,6 +16,7 @@ catalog:
   "@resvg/resvg-js": ^2.6.2
   "@types/node": ^26.6.5
   hono: ^5.0.6
+  mono-kit: https://github.com/taka1156/mono-kit/releases/download/v0.5.0/mono-kit-0.5.0.tgz
   parse5: ^8.1.1
   satori: ^0.67.1
   typescript: ^7.0.2
