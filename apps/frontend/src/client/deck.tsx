@@ -160,7 +160,7 @@ export const mountDeck = (root: HTMLElement, deck: DeckData): void => {
   );
   toggleHead.addEventListener("click", () => {
     head.hidden = !head.hidden;
-    toggleHead.setAttribute("expanded", String(!head.hidden));
+    toggleHead.setAttribute("aria-expanded", String(!head.hidden));
     toggleHead.setAttribute(
       "label",
       head.hidden ? "ヘッダーを出す" : "ヘッダーを隠す",
