@@ -30,3 +30,4 @@ decision-makers: Taka
 
 - 説明は meta description、og:description、twitter:description と OGP 画像で共通にする。
 - 画像の大きい文字は、Taka が「MonoSlide にして」としたので、ヘッダーのロゴと同じ「MonoSlide」にする。
+- Taka が「揃える」としたので、サイト名（`apps/frontend/src/site.ts` の `siteName`）も「mono-slide」から「MonoSlide」にする。title タグ、og:title、og:site_name、デッキの OGP 画像の小さいサイト名もこれになる。

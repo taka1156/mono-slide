@@ -108,7 +108,7 @@ decks/
 - OGP のタグ（og:title・og:description・og:url・og:image・twitter:card など）は枠の HTML に出す。読み取り側は iframe の中を見ないため。
 - og:url と og:image は公開 URL を使った絶対 URL にする。
 - OGP 画像の日本語フォントは Noto Sans JP で、`@fontsource/noto-sans-jp` から読み込む。（[ADR-0027](adr/0027-load-ogp-fonts-from-fontsource.md)）
-- トップページの説明は「Taka の個人スライドを管理するサイト」にし、OGP 画像 `/ogp.png` はデッキと同じカードに大きく「MonoSlide」と説明を載せる（上の小さいサイト名とタグは出さない）。（[ADR-0056](adr/0056-make-the-top-page-ogp-generic-with-its-own-card.md)）
+- トップページの説明は「Taka の個人スライドを管理するサイト」にし、OGP 画像 `/ogp.png` はデッキと同じカードに大きくサイト名と説明を載せる（上の小さいサイト名とタグは出さない）。サイト名は「MonoSlide」で、title タグ、og:site_name、OGP 画像で共通にする。（[ADR-0056](adr/0056-make-the-top-page-ogp-generic-with-its-own-card.md)）
 
 ## 技術
 
