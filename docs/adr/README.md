@@ -38,7 +38,7 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0002](0002-limit-interaction-to-page-navigation.md) | スライドの操作はページ送りだけにし、比較は同じスライドに横に並べる |
 | [0003](0003-scale-fixed-size-stage-without-scrolling.md) | 決まった大きさの舞台を画面に合わせて縮小し、スクロールを出さない（ADR-0044 で置き換え） |
 | [0004](0004-separate-page-navigation-and-range-progress-bar.md) | ページ送りと range の進捗バーを別の部品にする |
-| [0005](0005-load-mono-kit-from-cp.md) | mono-kit は /cp/ から読み込む |
+| [0005](0005-load-mono-kit-from-cp.md) | mono-kit は /cp/ から読み込む（ADR-0053 で置き換え） |
 | [0006](0006-add-new-components-to-mono-kit.md) | 新しく要る部品は mono-kit に足す |
 | [0007](0007-use-hono-vite-plus-and-pnpm.md) | Hono、hono/jsx/dom、Vite+、pnpm を使う |
 | [0008](0008-build-static-pages-with-hono-ssg.md) | Hono の SSG で静的なページを出す |
@@ -86,3 +86,6 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0050](0050-share-one-header-and-drop-the-settings-page.md) | 一覧とデッキで共通のヘッダーを使い、設定ページをなくす |
 | [0051](0051-switch-the-display-mode-auto-dark-light.md) | 表示モードを自動・ダーク・ライトから選べるようにし、既定は自動にする |
 | [0052](0052-shrink-the-accent-picker-on-narrow-screens.md) | 幅 760px 以下では mk-accent-picker を size="sm" にして、ヘッダーを 1 行に収める |
+| [0053](0053-use-mono-kit-v0-5-0-hono-wrappers.md) | mono-kit は v0.5.0 のパッケージの Hono ラッパーで使う |
+| [0054](0054-serve-mono-kit-tokens-css-from-the-package.md) | mono-kit の tokens.css はパッケージから /tokens.css として出す |
+| [0055](0055-apply-the-mono-kit-oxlint-plugin.md) | mono-kit の oxlint のプラグインを入れる |
