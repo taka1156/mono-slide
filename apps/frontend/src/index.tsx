@@ -40,7 +40,11 @@ app.get("/", (c) =>
 
 app.get("/ogp.png", async (c) =>
   c.body(
-    await ogpImage({ title: siteName, description: listDescription, tags: [] }),
+    await ogpImage({
+      title: "MonoSlide",
+      description: listDescription,
+      tags: [],
+    }),
     200,
     { "Content-Type": "image/png" },
   ),

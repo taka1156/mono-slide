@@ -29,3 +29,4 @@ decision-makers: Taka
 ## 補足
 
 - 説明は meta description、og:description、twitter:description と OGP 画像で共通にする。
+- 画像の大きい文字は、Taka が「MonoSlide にして」としたので、ヘッダーのロゴと同じ「MonoSlide」にする。
