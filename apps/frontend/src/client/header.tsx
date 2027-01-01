@@ -1,5 +1,12 @@
 import type { Child } from "hono/jsx";
 import { render } from "hono/jsx/dom";
+import {
+  MkAccent,
+  MkAccentPicker,
+  MkButton,
+  MkDropdown,
+  MkMenuItem,
+} from "mono-kit/hono";
 import { accents, applyAccent, loadAccent, saveAccent } from "./accent.ts";
 import { applyTheme, loadTheme, saveTheme } from "./theme.ts";
 import type { Theme } from "./theme.ts";
@@ -54,22 +61,22 @@ export const Header = () => (
       <a href="/">MonoSlide</a>
     </h1>
     <div class="tools">
-      <mk-accent-picker id="accent" label="アクセントカラー">
+      <MkAccentPicker id="accent" label="アクセントカラー">
         {accents.map((accent) => (
-          <mk-accent key={accent.value} value={accent.value}>
+          <MkAccent key={accent.value} value={accent.value}>
             {accent.label}
-          </mk-accent>
+          </MkAccent>
         ))}
-      </mk-accent-picker>
-      <mk-dropdown id="mode">
-        <mk-button id="mode-now" slot="trigger" variant="secondary" size="sm" />
+      </MkAccentPicker>
+      <MkDropdown id="mode">
+        <MkButton id="mode-now" slot="trigger" variant="secondary" size="sm" />
         {modes.map((mode) => (
-          <mk-menu-item key={mode.label} value={mode.value}>
+          <MkMenuItem key={mode.label} value={mode.value}>
             <Icon icon={mode.icon} />
             {mode.label}
-          </mk-menu-item>
+          </MkMenuItem>
         ))}
-      </mk-dropdown>
+      </MkDropdown>
     </div>
   </div>
 );

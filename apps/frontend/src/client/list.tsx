@@ -1,4 +1,5 @@
 import { render } from "hono/jsx/dom";
+import { MkCard, MkTag } from "mono-kit/hono";
 import type { DeckSummary } from "./data.ts";
 import { Header, setupHeader } from "./header.tsx";
 
@@ -22,29 +23,29 @@ const List = ({
       {tags.length > 0 ? (
         <nav class="tags" aria-label="タグで絞り込む">
           {tags.map((tag) => (
-            <mk-tag key={tag}>
+            <MkTag key={tag}>
               <a
                 href={tagHref(tag, selected)}
                 aria-current={tag === selected ? "true" : undefined}
               >
                 {`#${tag}`}
               </a>
-            </mk-tag>
+            </MkTag>
           ))}
         </nav>
       ) : null}
       <div class="cards">
         {shown.map((deck) => (
-          <mk-card key={deck.id}>
+          <MkCard key={deck.id}>
             <h2 slot="title">
               <a href={`/${deck.id}/`}>{deck.title}</a>
             </h2>
             {deck.tags.map((tag) => (
-              <mk-tag key={tag} slot="meta">{`#${tag}`}</mk-tag>
+              <MkTag key={tag} slot="meta">{`#${tag}`}</MkTag>
             ))}
             <p>{deck.description}</p>
             <p class="meta">{`${deck.date} · ${deck.count} 枚`}</p>
-          </mk-card>
+          </MkCard>
         ))}
       </div>
     </main>

@@ -1,4 +1,5 @@
 import { render } from "hono/jsx/dom";
+import { MkButton, MkSeek, MkToastRegion } from "mono-kit/hono";
 import { applyAccent, loadAccent } from "./accent.ts";
 import type { DeckData } from "./data.ts";
 import { Header, setupHeader } from "./header.tsx";
@@ -35,30 +36,30 @@ const Viewer = ({ deck }: { deck: DeckData }) => (
       </div>
     </div>
     <nav class="nav" aria-label="スライド送り">
-      <mk-button id="prev" label="前のスライド">
+      <MkButton id="prev" label="前のスライド">
         ←
-      </mk-button>
-      <mk-seek
+      </MkButton>
+      <MkSeek
         id="seek"
         value="1"
         min="1"
-        max={String(deck.count)}
+        max={deck.count}
         label="スライドの位置"
       />
       <span id="count" class="count" />
-      <mk-button id="next" label="次のスライド">
+      <MkButton id="next" label="次のスライド">
         →
-      </mk-button>
-      <mk-button
+      </MkButton>
+      <MkButton
         id="toggle-head"
         variant="secondary"
         label="ヘッダーを隠す"
         expanded="true"
       >
         ☰
-      </mk-button>
+      </MkButton>
     </nav>
-    <mk-toast-region id="toasts" placement="top-end" />
+    <MkToastRegion id="toasts" placement="top-end" />
   </>
 );
 
