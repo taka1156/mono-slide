@@ -4,7 +4,6 @@ import { dirname, join } from "node:path";
 import type { Deck } from "@mono-slide/deck";
 import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
-import { siteName } from "./site.ts";
 
 type Weight = 400 | 700;
 
@@ -16,6 +15,10 @@ const fontDir = join(
 
 const subsets = ["latin", "japanese"];
 
+export const fontFamily = subsets
+  .map((subset) => `Noto Sans JP ${subset}`)
+  .join(", ");
+
 const fontsOf = (weight: Weight) =>
   subsets.map((subset) => ({
     name: `Noto Sans JP ${subset}`,
@@ -26,9 +29,9 @@ const fontsOf = (weight: Weight) =>
     style: "normal" as const,
   }));
 
-const fonts = [...fontsOf(400), ...fontsOf(700)];
+export const fonts = [...fontsOf(400), ...fontsOf(700)];
 
-const color = {
+export const color = {
   bg: "#0a0e14",
   surface: "#111823",
   line: "#1e2d3d",
@@ -39,7 +42,7 @@ const color = {
 
 type Style = Record<string, string | number>;
 
-type SatoriNode = {
+export type SatoriNode = {
   type: string;
   props: {
     style?: Style;
@@ -47,12 +50,17 @@ type SatoriNode = {
   };
 };
 
-const box = (
+export const box = (
   style: Style,
   children: SatoriNode | string | Array<SatoriNode | string>,
 ): SatoriNode => ({ type: "div", props: { style, children } });
 
-const card = (deck: Deck): SatoriNode =>
+type Content = Pick<Deck, "title" | "description" | "tags">;
+
+const card = (
+  { title, description, tags }: Content,
+  label?: string,
+): SatoriNode =>
   box(
     {
       width: "1200px",
@@ -61,7 +69,7 @@ const card = (deck: Deck): SatoriNode =>
       alignItems: "center",
       justifyContent: "center",
       background: color.bg,
-      fontFamily: subsets.map((subset) => `Noto Sans JP ${subset}`).join(", "),
+      fontFamily,
     },
     box(
       {
@@ -78,19 +86,23 @@ const card = (deck: Deck): SatoriNode =>
       },
       [
         box({ display: "flex", flexDirection: "column" }, [
-          box(
-            { fontSize: "30px", color: color.accent, fontWeight: 700 },
-            siteName,
-          ),
+          ...(label
+            ? [
+                box(
+                  { fontSize: "30px", color: color.accent, fontWeight: 700 },
+                  label,
+                ),
+              ]
+            : []),
           box(
             {
-              marginTop: "24px",
+              marginTop: label ? "24px" : "0px",
               fontSize: "60px",
               lineHeight: 1.3,
               fontWeight: 700,
               color: color.fg,
             },
-            deck.title,
+            title,
           ),
           box(
             {
@@ -99,12 +111,12 @@ const card = (deck: Deck): SatoriNode =>
               lineHeight: 1.5,
               color: color.fg2,
             },
-            deck.description,
+            description,
           ),
         ]),
         box(
           { display: "flex", gap: "12px", flexWrap: "wrap" },
-          deck.tags.map((tag) =>
+          tags.map((tag) =>
             box(
               {
                 padding: "6px 20px",
@@ -122,9 +134,10 @@ const card = (deck: Deck): SatoriNode =>
   );
 
 export const ogpImage = async (
-  deck: Deck,
+  content: Content,
+  label?: string,
 ): Promise<Uint8Array<ArrayBuffer>> => {
-  const svg = await satori(card(deck), {
+  const svg = await satori(card(content, label), {
     width: 1200,
     height: 630,
     fonts,

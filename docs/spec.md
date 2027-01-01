@@ -108,6 +108,7 @@ decks/
 - OGP のタグ（og:title・og:description・og:url・og:image・twitter:card など）は枠の HTML に出す。読み取り側は iframe の中を見ないため。
 - og:url と og:image は公開 URL を使った絶対 URL にする。
 - OGP 画像の日本語フォントは Noto Sans JP で、`@fontsource/noto-sans-jp` から読み込む。（[ADR-0027](adr/0027-load-ogp-fonts-from-fontsource.md)）
+- トップページの説明は「Taka の個人スライドを管理するサイト」にし、OGP 画像 `/ogp.png` はデッキと同じカードに大きくサイト名と説明を載せる（上の小さいサイト名とタグは出さない）。サイト名は「MonoSlide」で、title タグ、og:site_name、OGP 画像で共通にする。（[ADR-0056](adr/0056-make-the-top-page-ogp-generic-with-its-own-card.md)）
 
 ## 技術
 
@@ -161,6 +162,7 @@ Taka の標準の組み合わせに `new` を足す。
 - アクセントカラーは localStorage の `mono-slide:accent` に覚え、枠と iframe の中の両方に入れる。選んでいないときは cyan にし、SSG の html にも最初から `data-accent="cyan"` を付ける。（[ADR-0042](adr/0042-default-the-accent-to-cyan.md)）
 - 一覧とデッキのページで、mono-kit のカタログと同じ見た目の共通のヘッダー（左端のメニューボタンはなし）を使う。左寄せはロゴ「MonoSlide」（一覧へのリンク）だけで、アクセントの選択（mk-accent-picker）と表示モードの選択（mk-dropdown）はまとめて右寄せにし、1 行に並べる。幅 760px 以下では mk-accent-picker に `size="sm"` を付けて色見本を小さくする（[ADR-0052](adr/0052-shrink-the-accent-picker-on-narrow-screens.md)）。設定ページはない。デッキのページでは、ヘッダーを下の帯の右端の ☰ で隠したり出したりでき、隠した状態は覚えずに毎回出した状態で開く。（[ADR-0050](adr/0050-share-one-header-and-drop-the-settings-page.md)）
 - 表示モードは自動・ダーク・ライトから選べ、既定は自動。選んだモードは localStorage の `mono-slide:theme` に覚え、枠と iframe の中の両方の `data-theme` に入れる。（[ADR-0051](adr/0051-switch-the-display-mode-auto-dark-light.md)）
+- ファビコンと apple-touch-icon は暗い背景にアクセント色の「MS」の 2 文字にし、ビルド時に `/favicon.svg` と `/apple-touch-icon.png` として書き出す。（[ADR-0057](adr/0057-add-an-ms-favicon-and-apple-touch-icon.md)）
 
 ## 未決のこと
 

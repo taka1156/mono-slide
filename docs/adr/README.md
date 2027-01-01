@@ -89,3 +89,5 @@ The MADR documentation is available at <https://adr.github.io/madr/> while gener
 | [0053](0053-use-mono-kit-v0-5-0-hono-wrappers.md) | mono-kit は v0.5.0 のパッケージの Hono ラッパーで使う |
 | [0054](0054-serve-mono-kit-tokens-css-from-the-package.md) | mono-kit の tokens.css はパッケージから /tokens.css として出す |
 | [0055](0055-apply-the-mono-kit-oxlint-plugin.md) | mono-kit の oxlint のプラグインを入れる |
+| [0056](0056-make-the-top-page-ogp-generic-with-its-own-card.md) | トップページの OGP は AI に限らない説明にし、デッキと同じカードの画像を付ける |
+| [0057](0057-add-an-ms-favicon-and-apple-touch-icon.md) | ファビコンと apple-touch-icon は「MS」の 2 文字にする |
